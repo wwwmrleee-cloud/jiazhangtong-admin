@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>甲账通 · 运营后台（开发方专用）</title>
+<style>
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #faf7f2; color: #333; margin: 0; padding: 20px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: #666; margin: 0 0 16px; }
+  .card { background: #fff; border: 1px solid #eee; border-radius: 12px; padding: 16px 20px; margin-top: 16px; }
+  .card h2 { font-size: 17px; margin: 0 0 12px; border-left: 4px solid #d9a05b; padding-left: 8px; }
+  label { font-size: 13px; color: #777; display: block; margin-top: 10px; }
+  input, select { font-size: 14px; padding: 8px 10px; border: 1px solid #ddd; border-radius: 8px; width: 100%; box-sizing: border-box; }
+  .row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; margin-top: 10px; }
+  .row > div { flex: 1; min-width: 180px; }
+  button { font-size: 14px; padding: 9px 16px; border-radius: 8px; border: 1px solid #ddd; background: #eee; color: #333; cursor: pointer; }
+  button.primary { background: #d9a05b; color: #fff; border-color: #d9a05b; }
+  button.danger { background: #fff; color: #c0392b; border-color: #e8b4ac; }
+  button.small { font-size: 12px; padding: 4px 10px; }
+  button:disabled { opacity: .5; cursor: default; }
+  .msg { margin-top: 10px; font-size: 14px; }
+  .msg.err { color: #c0392b; font-weight: 700; }
+  .msg.ok { color: #1e7d32; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #f0ebe3; vertical-align: top; }
+  th { color: #888; }
+  .num { text-align: right; }
+  .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 10px; }
+  .badge.trial { background: #fff7e8; color: #b06f1f; border: 1px solid #f0d9a8; }
+  .badge.active { background: #e8f5e9; color: #1e7d32; border: 1px solid #b9dfbc; }
+  .badge.suspended { background: #fdecea; color: #c0392b; border: 1px solid #f5c6c0; }
+  .muted { color: #999; font-size: 13px; }
+  .license-img { max-width: 420px; width: 100%; border: 1px solid #eee; border-radius: 8px; margin-top: 8px; }
+  .hidden { display: none; }
+  .warn { background: #fff7e8; border: 1px solid #f0d9a8; border-radius: 8px; padding: 10px 12px; font-size: 14px; line-height: 1.6; }
+  .table-wrap { overflow-x: auto; margin-top: 8px; }
+  .table-wrap table { margin-top: 0; }
+  .table-wrap.wide table { min-width: 1150px; }
+  .table-wrap th, .table-wrap td { white-space: nowrap; }
+  .modules { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 8px; }
+  .modules label { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: #333; margin-top: 0; white-space: nowrap; cursor: pointer; }
+  .modules input { width: auto; padding: 0; margin: 0; }
+</style>
+</head>
+<body>
+<h1>甲账通 · 运营后台</h1>
+<p class="sub">开发方专用：看哪些老板在用、每个老板的用量、公司资料和联系方式；给租户手动开通 / 停用。不要把这个页面和口令发给商家。</p>
+
+<div class="card">
+  <h2>连接设置</h2>
+  <div class="warn">第一次打开先填这三项，点“保存并连接”，之后会自动记住（只存在这台电脑的浏览器里）。<br>
+  环境 ID 已填好 cloud1。Publishable Key 还没填：去云开发控制台 → 环境管理 → API Key 配置，给 cloud1 环境新建一个，复制到这里；管理口令填你设好的那一个（云函数 adminStats 的环境变量 ADMIN_KEY，改完要重新部署一次该云函数才生效）。<br>
+  这个页面已经部署在线上，用电脑浏览器打开链接就能用；不要把链接和口令发给商家。</div>
+  <div class="row">
+    <div><label>云开发环境 ID（envId）</label><input id="envId" value="cloud1-d4gzjyeo83019bad3" placeholder="例如 cloud1-d4gzjyeo83019bad3"></div>
+    <div><label>Publishable Key（Web SDK 访问密钥）</label><input id="accessKey" placeholder="在云开发控制台 → 环境设置里新建"></div>
+    <div><label>管理口令（ADMIN_KEY）</label><input id="adminKey" type="password" placeholder="与云函数环境变量里的一致"></div>
+  </div>
+  <div class="row">
+    <button class="primary" id="connectBtn">保存并连接</button>
+    <button id="refreshBtn" disabled>刷新租户列表</button>
+  </div>
+  <div class="msg" id="connMsg"></div>
+</div>
+
+<div class="card hidden" id="listCard">
+  <h2>租户列表（<span id="totalCount">0</span> 个）</h2>
+  <div class="muted">状态说明：试用中 = 还没开通（自建最多 3 名员工、3 条记录）；已开通 = 完整功能；已停用 = 只能看不能改。点“开通”立即生效，商家下次打开小程序就是新状态。</div>
+  <div class="table-wrap wide">
+  <table>
+    <thead><tr>
+      <th>手机号（账号）</th><th>公司</th><th>状态</th><th>模块</th><th>执照</th>
+      <th class="num">款式</th><th class="num">工人</th><th class="num">记录</th>
+      <th>最近活跃</th><th>联系方式</th><th>操作</th>
+    </tr></thead>
+    <tbody id="tenantRows"></tbody>
+  </table>
+  </div>
+</div>
+
+<div class="card hidden" id="detailCard">
+  <h2>租户详情：<span id="detailPhone"></span> <span id="detailStatus"></span></h2>
+  <div id="detailInfo"></div>
+  <div id="licenseBox"></div>
+  <h2 style="margin-top:20px">功能模块（租户小程序里只显示已开通的模块）</h2>
+  <div class="modules" id="detailModules"></div>
+  <div class="row"><button class="primary" id="saveModulesBtn">保存模块设置</button><span class="msg" id="modulesMsg"></span></div>
+  <h2 style="margin-top:20px">款式 / 工人</h2>
+  <div id="detailPeople"></div>
+  <h2 style="margin-top:20px">最近记录（20 条）</h2>
+  <div id="detailRecords"></div>
+  <h2 style="margin-top:20px">月工资表（本页浏览器里算，与小程序同一套逻辑）</h2>
+  <div class="row">
+    <div><label>月份</label><input id="detailMonth" type="month"></div>
+    <div><button class="primary" id="calcBtn">算这个月</button>
+    <button id="exportBtn">导出该租户数据（记件工资数据.json）</button></div>
+  </div>
+  <div id="detailSummary"></div>
+</div>
+
+<script src="https://static.cloudbase.net/cloudbase-jssdk/latest/cloudbase.full.js"></script>
+<script>
+// ================= 算账逻辑（与 miniprogram/utils/wage.js 逐字一致）=================
+// 改算账逻辑只改 wage.js，改完同步复制到这里。规则：
+//   工资 = 底薪 + Σ（合格副数 × 登记时锁定的款式单价）；不合格不计工资；返工不重复算。
+function money(n) {
+  return (Math.round(n * 100) / 100).toFixed(2);
+}
+
+function monthOf(dateStr) {
+  return String(dateStr || '').slice(0, 7);
+}
+
+// workers: [{ name, base }]；records: [{ date, worker, style, done, ok, rate, note }]
+// month: 'YYYY-MM'
+// 返回：{ 工人名: { name, base, done, ok, bad, piece, byStyle: { 款式: { ok, rate, amt } } } }
+function calcMonth(workers, records, month) {
+  var out = {};
+  (workers || []).forEach(function (w) {
+    out[w.name] = { name: w.name, base: w.base, done: 0, ok: 0, bad: 0, piece: 0, byStyle: {} };
+  });
+  (records || []).forEach(function (r) {
+    if (monthOf(r.date) !== month) return;
+    if (!out[r.worker]) out[r.worker] = { name: r.worker, base: 0, done: 0, ok: 0, bad: 0, piece: 0, byStyle: {} };
+    var o = out[r.worker];
+    o.done += r.done;
+    o.ok += r.ok;
+    o.bad += (r.done - r.ok);
+    var amt = r.ok * r.rate;
+    o.piece += amt;
+    if (!o.byStyle[r.style]) o.byStyle[r.style] = { ok: 0, rate: r.rate, amt: 0 };
+    o.byStyle[r.style].ok += r.ok;
+    o.byStyle[r.style].amt += amt;
+  });
+  return out;
+}
+
+// 生成工资条文字版（小程序里“复制工资条”用；小程序没有打印功能）
+function buildSlipText(name, month, o) {
+  var lines = [];
+  lines.push(name + '　' + month + '　工资条');
+  lines.push('------------------------------');
+  Object.keys(o.byStyle).forEach(function (style) {
+    var s = o.byStyle[style];
+    lines.push(style + '：' + s.ok + '副 × ' + money(s.rate) + '元 = ' + money(s.amt) + '元');
+  });
+  if (Object.keys(o.byStyle).length === 0) lines.push('本月无产量记录');
+  lines.push('------------------------------');
+  lines.push('计件工资：' + money(o.piece) + '元');
+  lines.push('底薪：' + money(o.base) + '元');
+  lines.push('应发合计：' + money(o.piece + o.base) + '元');
+  lines.push('总副数 ' + o.done + '，合格 ' + o.ok + '，不合格 ' + o.bad + '（不合格不计工资）');
+  return lines.join('\n');
+}
+// ================= 算账逻辑结束 =================
+
+var app = null;
+var cfg = { envId: '', accessKey: '', adminKey: '' };
+var currentDetail = null; // { tenant, styles, workers, records }
+
+function $(id) { return document.getElementById(id); }
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function fmtTime(t) {
+  if (!t) return '—';
+  var d = new Date(t);
+  if (isNaN(d.getTime())) return String(t);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' +
+    String(d.getDate()).padStart(2, '0') + ' ' + String(d.getHours()).padStart(2, '0') + ':' +
+    String(d.getMinutes()).padStart(2, '0');
+}
+function statusBadge(status) {
+  if (status === 'active') return '<span class="badge active">已开通</span>';
+  if (status === 'suspended') return '<span class="badge suspended">已停用</span>';
+  return '<span class="badge trial">试用中</span>';
+}
+var MODULES = [
+  { key: 'piecework', name: '记件报工' },
+  { key: 'orders', name: '订单' },
+  { key: 'inventory', name: '库存' },
+  { key: 'shipping', name: '发货' },
+  { key: 'production', name: '生产' }
+];
+function moduleNames(mods) {
+  var list = (mods && mods.length) ? mods : ['piecework'];
+  return list.map(function (k) {
+    var m = MODULES.filter(function (x) { return x.key === k; })[0];
+    return m ? m.name : k;
+  }).join('、');
+}
+
+function loadCfg() {
+  cfg.envId = localStorage.getItem('jjg_admin_envId') || '';
+  cfg.accessKey = localStorage.getItem('jjg_admin_accessKey') || '';
+  cfg.adminKey = localStorage.getItem('jjg_admin_key') || '';
+  // 旧环境已废弃：浏览器里若存的不是当前 cloud1 环境，丢掉，改用页面默认值
+  // （Publishable Key 是 JWT，签发信息里带有它所属的环境 ID，借此识别）
+  if (cfg.envId && cfg.envId !== 'cloud1-d4gzjyeo83019bad3') { cfg.envId = ''; try { localStorage.removeItem('jjg_admin_envId'); } catch (e) {} }
+  if (cfg.accessKey && cfg.accessKey.indexOf('cloud1-d4gzjyeo83019bad3') < 0) { cfg.accessKey = ''; try { localStorage.removeItem('jjg_admin_accessKey'); } catch (e) {} }
+  // 没存过时用页面上填好的默认值（环境 ID 默认 cloud1）
+  if (!cfg.envId) cfg.envId = $('envId').value || '';
+  if (!cfg.accessKey) cfg.accessKey = $('accessKey').value || '';
+  $('envId').value = cfg.envId;
+  $('accessKey').value = cfg.accessKey;
+  $('adminKey').value = cfg.adminKey;
+}
+function saveCfg() {
+  cfg.envId = $('envId').value.trim();
+  cfg.accessKey = $('accessKey').value.trim();
+  cfg.adminKey = $('adminKey').value.trim();
+  localStorage.setItem('jjg_admin_envId', cfg.envId);
+  localStorage.setItem('jjg_admin_accessKey', cfg.accessKey);
+  localStorage.setItem('jjg_admin_key', cfg.adminKey);
+}
+
+async function callAdmin(data) {
+  if (!app) throw new Error('还没连接：先填好三项点“保存并连接”。');
+  var res = await app.callFunction({ name: 'adminStats', data: Object.assign({ adminKey: cfg.adminKey }, data) });
+  return res.result || {};
+}
+
+async function connect() {
+  saveCfg();
+  var msg = $('connMsg');
+  if (!cfg.envId || !cfg.accessKey || !cfg.adminKey) {
+    msg.className = 'msg err';
+    msg.textContent = '三项都要填：环境 ID、Publishable Key、管理口令。';
+    return;
+  }
+  msg.className = 'msg';
+  msg.textContent = '正在连接…';
+  try {
+    app = cloudbase.init({ env: cfg.envId, accessKey: cfg.accessKey });
+    try { await app.auth().signInAnonymously(); } catch (e) { /* 未开匿名登录也能调云函数，继续 */ }
+    await loadTenants();
+    $('refreshBtn').disabled = false;
+    msg.className = 'msg ok';
+    msg.textContent = '已连接。';
+  } catch (e) {
+    app = null;
+    msg.className = 'msg err';
+    msg.textContent = '连接失败：' + (e.message || e);
+  }
+}
+
+async function loadTenants() {
+  var r = await callAdmin({});
+  if (r.code === 'NOT_CONFIGURED') {
+    $('connMsg').className = 'msg err';
+    $('connMsg').textContent = '云函数 adminStats 还没设 ADMIN_KEY 环境变量：控制台 → 云函数 → adminStats → 环境变量里新增，设好后重新部署一次该云函数。';
+    return;
+  }
+  if (r.code === 'AUTH_FAILED') {
+    $('connMsg').className = 'msg err';
+    $('connMsg').textContent = '管理口令不对：检查上面填的口令是否与云函数环境变量 ADMIN_KEY 一致。';
+    return;
+  }
+  if (r.code !== 'OK') {
+    $('connMsg').className = 'msg err';
+    $('connMsg').textContent = '读取失败：' + (r.message || r.code || '未知错误');
+    return;
+  }
+  $('totalCount').textContent = r.total;
+  var rows = (r.tenants || []).map(function (t) {
+    var contact = t.contact ? [t.contact.phone || '', t.contact.wechat || ''].filter(Boolean).join(' / ') : '—';
+    var lic = t.hasLicense ? '有 ✓' : '无';
+    var btns = '<button class="small" data-act="detail" data-id="' + esc(t.tenantId) + '">详情</button> ';
+    if (t.status !== 'active') btns += '<button class="small primary" data-act="active" data-id="' + esc(t.tenantId) + '">开通</button> ';
+    if (t.status !== 'suspended') btns += '<button class="small danger" data-act="suspended" data-id="' + esc(t.tenantId) + '">停用</button> ';
+    if (t.status !== 'trial') btns += '<button class="small" data-act="trial" data-id="' + esc(t.tenantId) + '">恢复试用</button>';
+    return '<tr><td>' + esc(t.phone || t.tenantId) + '</td><td>' + esc(t.companyName || '—') + '</td>' +
+      '<td>' + statusBadge(t.status) + '</td><td>' + esc(moduleNames(t.modules)) + '</td><td>' + lic + '</td>' +
+      '<td class="num">' + t.styleCount + '</td><td class="num">' + t.workerCount + '</td><td class="num">' + t.recordCount + '</td>' +
+      '<td>' + fmtTime(t.lastActiveAt) + '</td><td>' + esc(contact) + '</td><td>' + btns + '</td></tr>';
+  }).join('');
+  $('tenantRows').innerHTML = rows || '<tr><td colspan="11" class="muted">还没有租户：等商家用手机号登录小程序后，这里会出现。</td></tr>';
+  $('listCard').classList.remove('hidden');
+}
+
+async function showDetail(tenantId) {
+  var r = await callAdmin({ tenantId: tenantId });
+  if (r.code !== 'OK') {
+    alert('读取详情失败：' + (r.message || r.code || '未知错误'));
+    return;
+  }
+  currentDetail = r;
+  var t = r.tenant;
+  $('detailPhone').textContent = t.phone || t.tenantId;
+  $('detailStatus').innerHTML = statusBadge(t.status || 'trial');
+  $('detailInfo').innerHTML =
+    '<div>公司：' + esc(t.companyName || '未填') + '</div>' +
+    '<div>注册时间：' + fmtTime(t.createdAt) + '　最近活跃：' + fmtTime(t.lastActiveAt) +
+    (t.activatedAt ? '　开通时间：' + fmtTime(t.activatedAt) : '') + '</div>' +
+    '<div>联系方式：' + esc(t.contact ? [t.contact.phone || '', t.contact.wechat || ''].filter(Boolean).join(' / ') || '未留' : '未留') + '</div>';
+  renderModules(t.modules);
+  var lic = t.license && t.license.fileID;
+  if (lic) {
+    $('licenseBox').innerHTML = '<div class="muted">营业执照（上传于 ' + fmtTime(t.license.uploadedAt) + '，v1 只展示、不自动核验）：</div><div class="muted">正在取图…</div>';
+    try {
+      var urls = await app.getTempFileURL({ fileList: [lic] });
+      var u = urls.fileList && urls.fileList[0] && urls.fileList[0].tempFileURL;
+      $('licenseBox').innerHTML = '<div class="muted">营业执照（上传于 ' + fmtTime(t.license.uploadedAt) + '，v1 只展示、不自动核验）：</div>' +
+        (u ? '<img class="license-img" src="' + esc(u) + '">' : '<div class="muted">图取不出来：检查云存储权限规则是否允许读。</div>');
+    } catch (e) {
+      $('licenseBox').innerHTML = '<div class="muted">营业执照已上传，但取图失败：' + esc(e.message || e) + '</div>';
+    }
+  } else {
+    $('licenseBox').innerHTML = '<div class="muted">营业执照：未上传。</div>';
+  }
+  $('detailPeople').innerHTML =
+    '<div class="muted">款式（' + (r.styles || []).length + '）：' +
+    (r.styles || []).map(function (s) { return esc(s.name) + ' ¥' + money(s.price); }).join('、') + '</div>' +
+    '<div class="muted">工人（' + (r.workers || []).length + '）：' +
+    (r.workers || []).map(function (w) { return esc(w.name) + '（底薪 ¥' + money(w.base) + '）'; }).join('、') + '</div>';
+  $('detailRecords').innerHTML = '<div class="table-wrap"><table><thead><tr><th>日期</th><th>工人</th><th>款式</th><th class="num">完成/合格</th><th class="num">计件</th></tr></thead><tbody>' +
+    (r.records || []).map(function (rec) {
+      return '<tr><td>' + esc(rec.date) + '</td><td>' + esc(rec.worker) + '</td><td>' + esc(rec.style) + '</td>' +
+        '<td class="num">' + rec.done + '/' + rec.ok + '</td><td class="num">¥' + money(rec.ok * rec.rate) + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+  var now = new Date();
+  $('detailMonth').value = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+  $('detailSummary').innerHTML = '';
+  $('detailCard').classList.remove('hidden');
+  $('detailCard').scrollIntoView();
+}
+
+function renderModules(mods) {
+  var cur = (mods && mods.length) ? mods : ['piecework'];
+  $('detailModules').innerHTML = MODULES.map(function (m) {
+    return '<label><input type="checkbox" value="' + m.key + '"' + (cur.indexOf(m.key) >= 0 ? ' checked' : '') + '> ' + esc(m.name) + '</label>';
+  }).join('');
+  $('modulesMsg').textContent = '';
+}
+
+async function saveModules() {
+  if (!currentDetail) return;
+  var checked = Array.prototype.slice.call(document.querySelectorAll('#detailModules input:checked')).map(function (el) { return el.value; });
+  var msg = $('modulesMsg');
+  if (checked.length === 0) {
+    msg.className = 'msg err';
+    msg.textContent = '至少保留一个模块。';
+    return;
+  }
+  msg.className = 'msg';
+  msg.textContent = '正在保存…';
+  try {
+    var tid = currentDetail.tenant.tenantId || currentDetail.tenant.phone;
+    var r = await callAdmin({ action: 'setModules', tenantId: tid, modules: checked });
+    if (r.code === 'OK' && Array.isArray(r.modules)) {
+      msg.className = 'msg ok';
+      msg.textContent = '已保存：该租户小程序里只显示 ' + moduleNames(r.modules) + '。';
+      currentDetail.tenant.modules = r.modules;
+      await loadTenants();
+    } else if (r.code === 'OK') {
+      // 旧版云函数会把这次调用当成“查详情”返回：说明 setModules 还没部署
+      msg.className = 'msg err';
+      msg.textContent = '没保存上：云函数 adminStats 还是旧版。请先在微信开发者工具里重新部署 adminStats，再点一次保存。';
+    } else {
+      msg.className = 'msg err';
+      msg.textContent = '保存失败：' + (r.message || r.code || '未知错误');
+    }
+  } catch (e) {
+    msg.className = 'msg err';
+    msg.textContent = '保存失败：' + (e.message || e);
+  }
+}
+
+function calcDetailMonth() {
+  if (!currentDetail) return;
+  var month = $('detailMonth').value;
+  if (!month) { $('detailSummary').innerHTML = '<div class="muted">先选月份。</div>'; return; }
+  var out = calcMonth(currentDetail.workers || [], currentDetail.records || [], month);
+  var rows = Object.keys(out).map(function (name) {
+    var o = out[name];
+    return '<tr><td>' + esc(name) + '</td><td class="num">' + o.done + '/' + o.ok + '/' + o.bad + '</td>' +
+      '<td class="num">¥' + money(o.piece) + '</td><td class="num">¥' + money(o.base) + '</td>' +
+      '<td class="num"><b>¥' + money(o.piece + o.base) + '</b></td></tr>';
+  }).join('');
+  $('detailSummary').innerHTML = '<div class="table-wrap"><table><thead><tr><th>工人</th><th class="num">完成/合格/不合格</th><th class="num">计件</th><th class="num">底薪</th><th class="num">应发</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<div class="muted">注意：详情里只有最近 20 条记录，跨月或记录多时这里的月表可能不全；完整数据用“导出该租户数据”下到本地再算。</div>';
+}
+
+function exportDetail() {
+  if (!currentDetail) return;
+  var data = {
+    rates: {},
+    workers: (currentDetail.workers || []).map(function (w) { return { name: w.name, base: w.base }; }),
+    records: (currentDetail.records || []).map(function (r, i) {
+      return { id: i + 1, date: r.date, worker: r.worker, style: r.style, done: r.done, ok: r.ok, rate: r.rate, note: r.note || '' };
+    }),
+    nextId: (currentDetail.records || []).length + 1
+  };
+  (currentDetail.styles || []).forEach(function (s) { data.rates[s.name] = s.price; });
+  var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '记件工资数据.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+$('connectBtn').addEventListener('click', connect);
+$('refreshBtn').addEventListener('click', loadTenants);
+$('calcBtn').addEventListener('click', calcDetailMonth);
+$('exportBtn').addEventListener('click', exportDetail);
+$('saveModulesBtn').addEventListener('click', saveModules);
+$('tenantRows').addEventListener('click', async function (e) {
+  var btn = e.target.closest('button[data-act]');
+  if (!btn) return;
+  var act = btn.getAttribute('data-act');
+  var id = btn.getAttribute('data-id');
+  if (act === 'detail') { showDetail(id); return; }
+  var label = act === 'active' ? '开通' : act === 'suspended' ? '停用' : '恢复试用';
+  if (!confirm('确认把 ' + id + ' 改成“' + label + '”吗？改完立即生效。')) return;
+  var r = await callAdmin({ action: 'setStatus', tenantId: id, status: act });
+  if (r.code === 'OK') {
+    await loadTenants();
+    if (currentDetail && (currentDetail.tenant.phone === id || currentDetail.tenant.tenantId === id)) showDetail(id);
+  } else {
+    alert('操作失败：' + (r.message || r.code || '未知错误'));
+  }
+});
+
+loadCfg();
+</script>
+</body>
+</html>
