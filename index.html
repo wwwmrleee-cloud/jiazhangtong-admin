@@ -98,7 +98,7 @@ function buildSlipText(name, month, o) {
 }
 var app=null,cfg={envId:'',accessKey:'',adminKey:''},currentDetail=null;
 var state={view:'overview',tenants:[],avatars:{},status:'all',query:'',page:1,module:'all',busy:false,detailToken:0};
-var MODULES=[{"key":"piecework","name":"记件工资","icon":"chart","ready":true,"description":"产量登记、工价管理、月工资与工资条。"},{"key":"orders","name":"订单管理","icon":"orders","ready":false,"description":"客户订单、交期跟进与履约进度。"},{"key":"inventory","name":"库存管理","icon":"box","ready":false,"description":"成品与材料、出入库、盘点及库存预警。"},{"key":"shipping","name":"发货管理","icon":"truck","ready":false,"description":"分批发货、物流单据与订单联动。"},{"key":"production","name":"生产管理","icon":"work","ready":false,"description":"生产任务、工序进度、报工与质检。"}];
+var MODULES=[{"key":"piecework","name":"记件工资","icon":"chart","ready":true,"description":"产量登记、工价管理、月工资与工资条。"},{"key":"orders","name":"订单管理","icon":"orders","ready":true,"description":"客户与商品档案、多款订单、交期、确认与取消。"},{"key":"inventory","name":"库存管理","icon":"box","ready":false,"description":"成品与材料、出入库、盘点及库存预警。"},{"key":"shipping","name":"发货管理","icon":"truck","ready":false,"description":"分批发货、物流单据与订单联动。"},{"key":"production","name":"生产管理","icon":"work","ready":false,"description":"生产任务、工序进度、报工与质检。"}];
 var VIEWS={overview:['运营总览','了解客户的使用情况，安排下一步运营工作。'],tenants:['租户管理','查看客户档案、业务用量与账号状态。'],modules:['功能权限','按企业需要组合模块，统一管理业务授权。'],settings:['连接设置','管理当前控制台的云环境连接。']};
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
