@@ -1,109 +1,52 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>甲账通 · 运营后台（开发方专用）</title>
-<style>
-  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #faf7f2; color: #333; margin: 0; padding: 20px; }
-  h1 { font-size: 22px; margin: 0 0 4px; }
-  .sub { color: #666; margin: 0 0 16px; }
-  .card { background: #fff; border: 1px solid #eee; border-radius: 12px; padding: 16px 20px; margin-top: 16px; }
-  .card h2 { font-size: 17px; margin: 0 0 12px; border-left: 4px solid #d9a05b; padding-left: 8px; }
-  label { font-size: 13px; color: #777; display: block; margin-top: 10px; }
-  input, select { font-size: 14px; padding: 8px 10px; border: 1px solid #ddd; border-radius: 8px; width: 100%; box-sizing: border-box; }
-  .row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; margin-top: 10px; }
-  .row > div { flex: 1; min-width: 180px; }
-  button { font-size: 14px; padding: 9px 16px; border-radius: 8px; border: 1px solid #ddd; background: #eee; color: #333; cursor: pointer; }
-  button.primary { background: #d9a05b; color: #fff; border-color: #d9a05b; }
-  button.danger { background: #fff; color: #c0392b; border-color: #e8b4ac; }
-  button.small { font-size: 12px; padding: 4px 10px; }
-  button:disabled { opacity: .5; cursor: default; }
-  .msg { margin-top: 10px; font-size: 14px; }
-  .msg.err { color: #c0392b; font-weight: 700; }
-  .msg.ok { color: #1e7d32; }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
-  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #f0ebe3; vertical-align: top; }
-  th { color: #888; }
-  .num { text-align: right; }
-  .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 10px; }
-  .badge.trial { background: #fff7e8; color: #b06f1f; border: 1px solid #f0d9a8; }
-  .badge.active { background: #e8f5e9; color: #1e7d32; border: 1px solid #b9dfbc; }
-  .badge.suspended { background: #fdecea; color: #c0392b; border: 1px solid #f5c6c0; }
-  .muted { color: #999; font-size: 13px; }
-  .license-img { max-width: 420px; width: 100%; border: 1px solid #eee; border-radius: 8px; margin-top: 8px; }
-  .hidden { display: none; }
-  .warn { background: #fff7e8; border: 1px solid #f0d9a8; border-radius: 8px; padding: 10px 12px; font-size: 14px; line-height: 1.6; }
-  .table-wrap { overflow-x: auto; margin-top: 8px; }
-  .table-wrap table { margin-top: 0; }
-  .table-wrap.wide table { min-width: 1150px; }
-  .table-wrap th, .table-wrap td { white-space: nowrap; }
-  .modules { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 8px; }
-  .modules label { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: #333; margin-top: 0; white-space: nowrap; cursor: pointer; }
-  .modules input { width: auto; padding: 0; margin: 0; }
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>甲账通 · 运营管理中心</title>
+<style>:root{--bg:#f6f4ef;--surface:#fffefa;--white:#fff;--ink:#252a29;--muted:#647067;--green:#293e35;--accent:#a16832;--line:#e5e7df;--soft:#eef1e9;--danger:#a23e35;--radius:16px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 'PingFang SC','Microsoft YaHei',sans-serif}button,input,select{font:inherit}button,a,input,select{outline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent)}button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 16px;color:var(--ink);transition:background .15s}button:hover{background:#f1f3ec}button:disabled{opacity:.48;cursor:wait}a{color:var(--accent);text-underline-offset:4px}input,select{width:100%;min-width:0;height:44px;border:1px solid #c9d0c5;border-radius:9px;background:#fff;padding:0 13px;color:var(--ink)}input::placeholder{color:#70796f}label{display:block;font-size:13px;font-weight:600;margin-bottom:8px}h1,h2,h3,p{margin:0}h1{font-size:28px;line-height:1.4;letter-spacing:-.02em}h2{font-size:18px;line-height:1.5}h3{font-size:15px}.muted{color:var(--muted);font-size:13px}.hidden,[hidden]{display:none!important}.primary{background:var(--green);border-color:var(--green);color:#fff}.primary:hover{background:#3b5548}.danger{color:var(--danger);border-color:#e6c6c1}.small{padding:6px 11px;font-size:12px}.ghost{background:transparent;border-color:transparent}.icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.with-icon{display:inline-flex;align-items:center;gap:8px}.logo-mark{display:grid;place-items:center;background:var(--green);color:#f4e7cf;width:42px;height:42px;border-radius:12px;font-size:23px;font-weight:600}.brand{display:flex;align-items:center;gap:12px}.brand-name{font-size:21px;font-weight:600;letter-spacing:.04em}.brand small{display:block;font-size:10px;letter-spacing:.16em;color:var(--muted)}
+.login-screen{min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr;padding:24px;gap:24px}.login-art{position:relative;overflow:hidden;background:var(--green);border-radius:24px;display:flex;flex-direction:column;padding:48px;color:#f8f7f0;min-height:700px}.login-art .brand small{color:#c4d1c2}.login-art .logo-mark{background:#f5e9d4;color:var(--green)}.login-art-copy{margin:auto 0 40px;position:relative;z-index:1}.login-art-copy>span{font-size:11px;letter-spacing:.18em;color:#c9d6c5}.login-art h1{font-size:clamp(32px,3vw,48px);font-weight:500;line-height:1.45;margin:16px 0 20px}.login-art p{max-width:410px;color:#d0dbcf;font-size:15px;line-height:1.9}.login-art:after{content:'';position:absolute;width:480px;height:480px;border:1px solid #6b7a62;border-radius:50%;right:-250px;bottom:90px;box-shadow:0 0 0 70px #ffffff03,0 0 0 140px #ffffff03}.art-modules{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative;z-index:1;margin-bottom:64px}.art-module{padding:15px 12px;border:1px solid #63715e;border-radius:10px;font-size:13px;display:flex;align-items:center;gap:8px;background:#ffffff06}.art-footer{font-size:11px;letter-spacing:.06em;color:#c4d0bf}.login-form-side{display:flex;align-items:center;justify-content:center;padding:40px 32px}.login-form{width:100%;max-width:390px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:.14em;font-weight:600;margin-bottom:12px}.login-form h2{font-size:30px;letter-spacing:-.02em}.login-caption{color:var(--muted);margin:12px 0 32px}.login-field{margin:22px 0}.password-wrap{position:relative}.password-wrap input{padding-right:48px;height:50px}.password-wrap button{position:absolute;right:4px;top:4px;width:42px;height:42px;padding:0;display:grid;place-items:center}.login-submit{width:100%;height:49px;margin-top:20px}.config-details{border-top:1px solid var(--line);margin-top:28px;padding-top:20px}.config-details summary{cursor:pointer;font-size:13px;color:var(--muted)}.config-details .login-field{margin:16px 0}.login-foot{color:var(--muted);font-size:12px;margin-top:24px;display:flex;align-items:center;gap:7px}.msg{font-size:13px;margin-top:12px;overflow-wrap:anywhere}.msg:empty{display:none}.msg.err{color:var(--danger);background:#fff0ed;padding:12px;border-radius:8px}.msg.ok{color:#3e613b}.field-hint{font-size:12px;color:var(--muted);margin-top:8px}
+.app-shell{min-height:100vh;display:grid;grid-template-columns:224px minmax(0,1fr)}.sidebar{position:fixed;inset:0 auto 0 0;width:224px;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:30px 20px;z-index:30}.sidebar .brand{padding:0 4px}.sidebar .brand-name{font-size:20px}.nav-label{margin:42px 14px 12px;font-size:11px;color:#707b6c;letter-spacing:.1em}.sidebar nav{display:flex;flex-direction:column;gap:7px}.nav-button{display:flex;align-items:center;gap:12px;padding:12px 15px;text-align:left;width:100%;background:transparent;border-color:transparent;color:#5c685f;border-radius:10px;font-size:14px}.nav-button.active{color:var(--green);background:#e9eee4;font-weight:600}.nav-button.active:before{content:'';height:16px;width:3px;background:var(--accent);position:absolute;left:19px;border-radius:3px}.nav-spacer{flex:1}.sidebar-note{padding:15px 12px;margin-top:28px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:11px;line-height:1.8}.sidebar-note strong{display:block;color:var(--green);font-size:12px;margin-bottom:4px}.sidebar-footer{display:flex;gap:10px;align-items:center;margin:24px 8px 0}.admin-avatar{display:grid;place-items:center;background:#ede7d9;border-radius:50%;height:34px;width:34px;color:#795527;font-size:12px}.sidebar-footer .ghost{padding:4px;margin-left:auto;color:var(--muted)}.main{grid-column:2;min-width:0}.topbar{height:80px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 40px;background:#fffefa99;gap:16px}.breadcrumb{font-size:12px;color:var(--muted)}.breadcrumb strong{color:var(--ink);font-weight:500;margin-left:10px}.topbar-right{display:flex;gap:20px;align-items:center;font-size:12px;color:var(--muted)}.connection-pill{display:flex;align-items:center;gap:7px}.status-dot{width:6px;height:6px;background:#59734b;border-radius:50%}.page-area{max-width:1600px;margin:0 auto;padding:36px 40px 48px}.page-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:28px}.page-heading p{margin-top:7px;color:var(--muted);font-size:13px}.heading-actions{display:flex;align-items:center;gap:12px}.sync-label{font-size:11px;color:var(--muted)}.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:24px}.stat-card{border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;background:var(--white)}.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:13px}.stat-top .icon{color:#8a977d}.stat-value{font-size:34px;line-height:1.25;font-weight:600;font-variant-numeric:tabular-nums;margin:18px 0 8px;letter-spacing:-.03em}.stat-sub{font-size:11px;color:var(--muted)}.stat-card.featured{background:var(--green);color:#fff;border-color:var(--green)}.featured .stat-top,.featured .stat-sub,.featured .icon{color:#d0dccb}.panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);min-width:0;overflow:hidden}.panel-head{display:flex;align-items:center;justify-content:space-between;padding:23px 24px;border-bottom:1px solid var(--line);gap:16px}.panel-head p{margin-top:4px;font-size:12px;color:var(--muted)}.panel-body{padding:24px}.overview-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:24px;margin-bottom:24px}.status-overview{display:flex;align-items:center;gap:28px;padding:8px 0}.ring{--stop1:0%;--stop2:0%;width:140px;height:140px;flex-shrink:0;border-radius:50%;background:conic-gradient(#435b48 0 var(--stop1),#bd8e58 var(--stop1) var(--stop2),#d9ddd2 var(--stop2) 100%);display:grid;place-items:center}.ring-center{width:112px;height:112px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff}.ring-center strong{font-size:30px;line-height:1.3}.ring-center span{font-size:11px;color:var(--muted)}.legend{flex:1;display:grid;gap:17px}.legend-row{display:flex;align-items:center;font-size:12px;gap:9px}.legend-row strong{margin-left:auto;font-size:14px;font-variant-numeric:tabular-nums}.swatch{width:7px;height:7px;border-radius:2px}.usage-row{margin-bottom:19px}.usage-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px}.usage-label strong{font-weight:500;font-variant-numeric:tabular-nums}.track{height:7px;background:#eff1eb;border-radius:5px;overflow:hidden}.bar{height:100%;border-radius:5px;background:#8a9b7a;min-width:0}.usage-row:last-child{margin-bottom:0}.caption{color:var(--muted);font-size:11px;margin-top:20px;line-height:1.8}.notice-inline{display:flex;gap:12px;align-items:flex-start;padding:18px 22px;border:1px solid #dedfcd;background:#f1f1e5;border-radius:12px;color:#586448;font-size:12px;margin-bottom:24px}.notice-inline .icon{color:#8c784c}.notice-inline strong{font-weight:600;display:block;color:#374731;margin-bottom:3px}.text-link{border:none;padding:0;background:transparent;color:var(--accent);font-size:12px}.text-link:hover{background:transparent;text-decoration:underline}.filters{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap}.segments{display:flex;background:#f3f4ee;padding:4px;border-radius:9px;gap:4px}.segments button{background:transparent;border:none;color:var(--muted);font-size:12px;padding:7px 13px;border-radius:6px}.segments button.selected{background:#fff;color:var(--green);box-shadow:0 1px 4px #293e350b;font-weight:600}.search-field{width:290px;position:relative}.search-field input{padding-left:36px;font-size:12px;height:38px}.search-field>.icon{position:absolute;left:11px;top:10px;width:17px;height:17px;color:var(--muted)}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}th{background:#fafbf7;color:#63705d;font-weight:500;font-size:11px;white-space:nowrap;padding:14px 24px;border-bottom:1px solid var(--line)}td{padding:19px 24px;border-bottom:1px solid #edf0e8;vertical-align:middle}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#fbfcf8}.tenant-table{min-width:850px}.tenant-cell{display:flex;align-items:center;gap:12px;min-width:165px}.tenant-avatar{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:#e9eee3;color:#5a6b4a;font-weight:600;font-size:15px;flex-shrink:0}.tenant-avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit}.tenant-name{font-weight:600;font-size:13px}.tenant-caption{font-size:11px;color:var(--muted);margin-top:3px;max-width:185px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.badge{display:inline-flex;align-items:center;gap:5px;border-radius:5px;font-size:11px;padding:3px 8px;white-space:nowrap}.badge:before{content:'';width:4px;height:4px;border-radius:50%;background:currentColor}.badge.active{background:#eaf1e4;color:#46603e}.badge.trial{background:#f8efdd;color:#8b612b}.badge.suspended{background:#f2e8e4;color:#97564a}.module-chip{display:inline-block;margin:2px 3px 2px 0;padding:3px 7px;border-radius:4px;background:#f1f3ed;color:#5b6951;font-size:10px;white-space:nowrap}.num{font-variant-numeric:tabular-nums;text-align:right}.usage-counts{white-space:nowrap;color:#54634d;display:flex;gap:10px;font-size:11px}.usage-counts strong{font-weight:600;font-size:13px;margin-right:3px}.table-footer{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.pagination{display:flex;align-items:center;gap:8px}.pagination button{padding:4px 9px;font-size:11px}.empty-state{padding:56px 24px;text-align:center;color:var(--muted)}.empty-state .icon{width:32px;height:32px;color:#9aa88b;margin-bottom:10px}.empty-state h3{font-weight:500;margin-bottom:6px;color:#485744}.module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:24px}.module-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}.module-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.module-card .icon-box{width:40px;height:40px;border-radius:11px;background:#eef2e8;color:#61724f;display:grid;place-items:center}.phase-label{font-size:10px;padding:3px 7px;border-radius:5px;background:#f1f3ed;color:#68745f}.phase-label.ready{color:#44613a;background:#eaf2e2}.module-card h3{font-size:16px;margin-bottom:5px}.module-card p{font-size:12px;color:var(--muted);min-height:40px}.module-card-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:16px;margin-top:20px;color:var(--muted);font-size:11px}.module-card-bottom strong{font-size:18px;color:var(--green);margin-right:5px;font-variant-numeric:tabular-nums}.settings-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px}.info-item dt{font-size:11px;color:var(--muted);margin-bottom:6px}.info-item dd{margin:0;font-size:13px;overflow-wrap:anywhere}.info-item.wide{grid-column:1/-1}.settings-list{margin:0;padding:0;list-style:none}.settings-list li{padding:14px 0;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}.settings-list li:last-child{border:0}.settings-list strong{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}.mobile-menu{display:none}.drawer-backdrop{position:fixed;inset:0;background:#1f2d2459;z-index:70;backdrop-filter:blur(2px)}.drawer{position:fixed;right:0;top:0;bottom:0;width:min(720px,100%);background:#f8f9f5;z-index:71;display:flex;flex-direction:column;box-shadow:-16px 0 64px #1d2b2226}.drawer-heading{background:#fff;padding:28px 30px 0;border-bottom:1px solid var(--line)}.drawer-top{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.drawer-kicker{font-size:10px;color:var(--muted);letter-spacing:.12em;margin-bottom:8px}.drawer h2{font-size:25px;margin-right:12px;display:inline}.drawer-status{display:inline}.drawer-title-line{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.drawer-actions{display:flex;align-items:center;gap:8px;margin:22px 0}.detail-tabs{display:flex;gap:28px}.detail-tabs button{background:transparent;border:0;border-radius:0;padding:12px 0;color:var(--muted);font-size:13px;border-bottom:2px solid transparent}.detail-tabs button.selected{color:var(--green);border-bottom-color:var(--accent);font-weight:600}.drawer-content{overflow:auto;padding:24px 30px;flex:1}.drawer-content .panel{margin-bottom:20px}.drawer-content .panel-head{padding:18px 20px}.drawer-content .panel-body{padding:20px}.drawer-content h3{font-size:14px}.drawer .close-button{padding:6px;display:grid;place-items:center;border:0;background:transparent}.drawer .close-button .icon{width:22px;height:22px}.license-img{width:100%;max-width:380px;max-height:360px;object-fit:contain;display:block;border:1px solid var(--line);border-radius:9px;margin-top:12px}.module-choice{display:flex;align-items:center;gap:14px;padding:17px 0;border-bottom:1px solid var(--line);cursor:pointer;font-weight:400;margin:0}.module-choice input{width:18px;height:18px;accent-color:var(--green);flex-shrink:0}.module-choice .choice-text{flex:1}.module-choice strong{font-size:13px;display:block;font-weight:500}.module-choice small{display:block;font-size:11px;color:var(--muted);margin-top:3px}.module-choice .phase-label{margin-left:auto}.module-save-bar{display:flex;align-items:center;gap:16px;padding-top:20px}.module-save-bar .msg{margin:0;flex:1}.detail-people{display:grid;grid-template-columns:1fr 1fr;gap:16px}.people-item{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.people-item:last-child{border:0}.people-item span{color:var(--muted)}.records-table{min-width:480px}.records-table td,.records-table th{padding:12px 16px}.calc-toolbar{display:flex;gap:12px;align-items:center;margin-bottom:16px}.calc-toolbar input{max-width:180px}.drawer-footnote{font-size:11px;color:var(--muted);line-height:1.8;margin:12px 0}.toast{position:fixed;bottom:24px;left:calc(50% + 112px);transform:translateX(-50%);max-width:calc(100vw - 40px);background:var(--green);color:white;padding:13px 20px;border-radius:10px;box-shadow:0 8px 24px #293e3526;font-size:13px;z-index:100}.toast.error{background:#853f36}.confirm-dialog{border:1px solid var(--line);border-radius:20px;width:min(420px,calc(100vw - 40px));padding:28px;color:var(--ink);box-shadow:0 24px 80px #17251e33}.confirm-dialog::backdrop{background:#1c2d2459;backdrop-filter:blur(2px)}.confirm-dialog p{color:var(--muted);margin:14px 0 24px;font-size:13px;line-height:1.8}.dialog-actions{display:flex;justify-content:flex-end;gap:10px}::selection{background:#dce5cd;color:#293e35}::-webkit-scrollbar{width:7px;height:7px}::-webkit-scrollbar-thumb{background:#c8cfbf;border-radius:7px}*{scrollbar-color:#c8cfbf transparent;scrollbar-width:thin}
+@media(min-width:1600px){.page-area{padding-top:44px}.overview-grid{grid-template-columns:1.6fr 1fr}}
+@media(max-width:1100px){.page-area{padding:28px 24px}.topbar{padding:0 24px}.stats-grid{gap:12px}.stat-card{padding:20px 16px}.overview-grid{grid-template-columns:1fr 1fr;gap:16px}.status-overview{gap:18px}.ring{width:112px;height:112px}.ring-center{width:88px;height:88px}.module-grid{grid-template-columns:repeat(2,1fr)}.login-art{padding:36px}.settings-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.login-screen{grid-template-columns:1fr;padding:0;min-height:100dvh}.login-art{display:none}.login-form-side{padding:48px 28px}.login-form h2{font-size:28px}.app-shell{grid-template-columns:1fr}.sidebar{transform:translateX(-100%);transition:transform .2s;box-shadow:12px 0 40px #293e3514}.sidebar.open{transform:translateX(0)}.main{grid-column:1}.topbar{height:68px;padding:0 20px}.topbar-right time{display:none}.mobile-menu{display:grid;place-items:center;padding:5px;border:0;background:transparent}.breadcrumb{display:flex;align-items:center;gap:12px}.breadcrumb strong{margin:0}.breadcrumb>span{display:none}.page-area{padding:24px 20px}.page-heading{align-items:flex-start;margin-bottom:22px}.page-heading h1{font-size:24px}.heading-actions{flex-direction:column-reverse;gap:4px;align-items:flex-end}.heading-actions button{font-size:11px;padding:8px 10px}.stats-grid{grid-template-columns:1fr 1fr;gap:12px}.stat-value{font-size:28px;margin-top:14px}.stat-card{padding:17px}.overview-grid{grid-template-columns:1fr}.module-grid{grid-template-columns:1fr 1fr;gap:12px}.module-card{padding:18px}.module-card h3{font-size:14px}.module-card p{font-size:11px}.panel-head{padding:20px}.filters{padding:16px;gap:14px}.search-field{width:100%}.segments{width:100%;justify-content:space-between}.segments button{padding:7px 10px}.drawer-heading{padding:24px 20px 0}.drawer-content{padding:20px}.drawer h2{font-size:22px}.detail-tabs{gap:24px}.info-grid{gap:18px}.toast{left:50%}.table-footer{padding:14px 16px}.sync-label{display:none}.topbar-right{gap:8px}.settings-grid{gap:16px}}
 </style>
 </head>
 <body>
-<h1>甲账通 · 运营后台</h1>
-<p class="sub">开发方专用：看哪些老板在用、每个老板的用量、公司资料和联系方式；给租户手动开通 / 停用。不要把这个页面和口令发给商家。</p>
-
-<div class="card">
-  <h2>连接设置</h2>
-  <div class="warn">第一次打开先填这三项，点“保存并连接”，之后会自动记住（只存在这台电脑的浏览器里）。<br>
-  环境 ID 已填好 cloud1。Publishable Key 还没填：去云开发控制台 → 环境管理 → API Key 配置，给 cloud1 环境新建一个，复制到这里；管理口令填你设好的那一个（云函数 adminStats 的环境变量 ADMIN_KEY，改完要重新部署一次该云函数才生效）。<br>
-  这个页面已经部署在线上，用电脑浏览器打开链接就能用；不要把链接和口令发给商家。</div>
-  <div class="row">
-    <div><label>云开发环境 ID（envId）</label><input id="envId" value="cloud1-d4gzjyeo83019bad3" placeholder="例如 cloud1-d4gzjyeo83019bad3"></div>
-    <div><label>Publishable Key（Web SDK 访问密钥）</label><input id="accessKey" placeholder="在云开发控制台 → 环境设置里新建"></div>
-    <div><label>管理口令（ADMIN_KEY）</label><input id="adminKey" type="password" placeholder="与云函数环境变量里的一致"></div>
-  </div>
-  <div class="row">
-    <button class="primary" id="connectBtn">保存并连接</button>
-    <button id="refreshBtn" disabled>刷新租户列表</button>
-  </div>
-  <div class="msg" id="connMsg"></div>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M12 8v13M12 3v1M5 3v8m0 4v6M19 3v3m0 4v11M2 11h6m1-7h6m1 6h6"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 15-6l3 3M21 3v5h-5M21 13a9 9 0 0 1-15 6l-3-3m0 5v-5h5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4m5 14 5-5-5-5m-5 5h10"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-4m5 4V8m5 8V5"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="m21 8-9 5-9-5m9 5v9M3 7l9-5 9 5v10l-9 5-9-5Z"/></symbol>
+<symbol id="i-orders" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 2v4m6-4v4M9 11h6m-6 4h6"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M1 3h14v13H1Zm14 5h4l3 4v4h-7"/><circle cx="5.5" cy="18" r="2.5"/><circle cx="18.5" cy="18" r="2.5"/></symbol>
+<symbol id="i-work" viewBox="0 0 24 24"><path d="M3 21h18V9l-6 3V9l-6 3V3H3Zm4-4h1m4 0h1m4 0h1"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9h.01"/></symbol>
+</defs></svg>
+<section id="loginScreen" class="login-screen">
+  <aside class="login-art"><div class="brand"><span class="logo-mark">甲</span><div><div class="brand-name">甲账通</div><small>OPERATIONS CONSOLE</small></div></div><div class="login-art-copy"><span>为每一家穿戴甲企业，连接经营。</span><h1>业务各有分工，<br>经营尽在掌握。</h1><p>从记件工资到订单、生产与库存，<br>在一个管理中心，为每位客户配置合适的业务能力。</p></div><div class="art-modules"><div class="art-module"><svg class="icon"><use href="#i-users"/></svg>客户管理</div><div class="art-module"><svg class="icon"><use href="#i-grid"/></svg>模块配置</div><div class="art-module"><svg class="icon"><use href="#i-shield"/></svg>权限控制</div></div><div class="art-footer">甲账通 · 穿戴甲行业移动 ERP</div></aside>
+  <div class="login-form-side"><form id="loginForm" class="login-form"><div class="eyebrow">运营管理中心</div><h2>欢迎回来</h2><p class="login-caption">登录管理控制台，开始今天的运营工作。</p><div class="login-field"><label for="adminKey">管理口令</label><div class="password-wrap"><input id="adminKey" type="password" autocomplete="current-password" placeholder="输入你的管理口令" required><button type="button" id="togglePassword" class="ghost" aria-label="显示管理口令"><svg class="icon"><use href="#i-eye"/></svg></button></div></div><div class="msg" id="connMsg" role="status" aria-live="polite"></div><button id="connectBtn" class="primary login-submit" type="submit">登录管理后台</button><details class="config-details" id="connectionConfig"><summary>云环境连接配置</summary><p class="field-hint">首次使用填写一次，后续会保留在当前浏览器。</p><div class="login-field"><label for="envId">环境 ID</label><input id="envId" value="cloud1-d4gzjyeo83019bad3" spellcheck="false" required></div><div class="login-field"><label for="accessKey">客户端 Publishable Key</label><input id="accessKey" type="password" autocomplete="off" placeholder="填入当前环境的客户端密钥" spellcheck="false" required><p class="field-hint">从云控制台 API Key 配置中读取。请勿填写服务端 API Key。</p></div></details><p class="login-foot"><svg class="icon"><use href="#i-shield"/></svg>仅供平台运营人员使用，请妥善保管管理口令。</p></form></div>
+</section>
+<div id="appShell" class="app-shell hidden">
+  <aside class="sidebar" id="sidebar"><div class="brand"><span class="logo-mark">甲</span><div><div class="brand-name">甲账通</div><small>运营管理中心</small></div></div><div class="nav-label">工作空间</div><nav aria-label="主菜单"><button class="nav-button active" data-view="overview"><svg class="icon"><use href="#i-grid"/></svg>运营总览</button><button class="nav-button" data-view="tenants"><svg class="icon"><use href="#i-users"/></svg>租户管理</button><button class="nav-button" data-view="modules"><svg class="icon"><use href="#i-shield"/></svg>功能权限</button><button class="nav-button" data-view="settings"><svg class="icon"><use href="#i-settings"/></svg>连接设置</button></nav><div class="nav-spacer"></div><div class="sidebar-note"><strong>穿戴甲行业移动 ERP</strong>按需组合模块，让不同业务<br>拥有自己的工作空间。</div><div class="sidebar-footer"><span class="admin-avatar">管</span><div><strong style="font-size:12px;font-weight:500">平台管理员</strong><div class="muted" style="font-size:10px">管理口令验证</div></div><button class="ghost" id="logoutBtn" aria-label="退出登录" title="退出登录"><svg class="icon"><use href="#i-out"/></svg></button></div></aside>
+  <main class="main"><header class="topbar"><div class="breadcrumb"><button id="menuBtn" class="mobile-menu" aria-label="打开菜单"><svg class="icon"><use href="#i-menu"/></svg></button><span>管理控制台 /</span><strong id="breadcrumbTitle">运营总览</strong></div><div class="topbar-right"><time id="todayLabel"></time><span class="connection-pill"><i class="status-dot"></i><span id="connectionLabel">云端已连接</span></span></div></header><div class="page-area"><div class="page-heading"><div><h1 id="pageTitle">运营总览</h1><p id="pageCaption">了解客户的使用情况，安排下一步运营工作。</p></div><div class="heading-actions"><span class="sync-label" id="syncLabel">尚未同步</span><button id="refreshBtn" class="with-icon" disabled><svg class="icon"><use href="#i-refresh"/></svg>刷新数据</button></div></div>
+  <section id="view-overview"><div class="stats-grid" id="overviewStats"></div><div class="overview-grid"><div class="panel"><div class="panel-head"><div><h2>租户使用状态</h2><p>当前已加载租户的开通情况</p></div><svg class="icon" style="color:#7d8b70"><use href="#i-chart"/></svg></div><div class="panel-body" id="statusChart"></div></div><div class="panel"><div class="panel-head"><div><h2>业务数据概况</h2><p>各租户已记录的数据总量</p></div></div><div class="panel-body" id="usageChart"></div></div></div><div class="panel"><div class="panel-head"><div><h2>最近活跃租户</h2><p>优先查看正在使用系统的客户</p></div><button class="text-link with-icon" data-view="tenants">查看全部<svg class="icon"><use href="#i-arrow"/></svg></button></div><div class="table-scroll"><table class="tenant-table"><thead><tr><th>租户</th><th>状态</th><th>业务用量</th><th>最近活跃</th><th>操作</th></tr></thead><tbody id="recentRows"></tbody></table></div></div><p class="caption" id="listScope"></p></section>
+  <section id="view-tenants" class="hidden"><div class="panel" id="listCard"><div class="filters"><div class="segments" role="group" aria-label="按租户状态筛选"><button class="selected" data-status="all">全部 <span id="totalCount">0</span></button><button data-status="active">已开通</button><button data-status="trial">试用中</button><button data-status="suspended">已停用</button></div><div class="search-field"><svg class="icon"><use href="#i-search"/></svg><input id="tenantSearch" aria-label="搜索租户" placeholder="搜索姓名、门店、手机号或邮箱"></div></div><div class="table-scroll"><table class="tenant-table"><thead><tr><th>租户 / 门店</th><th>使用状态</th><th>已授权模块</th><th>业务用量</th><th>最近活跃</th><th>操作</th></tr></thead><tbody id="tenantRows"></tbody></table></div><div class="table-footer"><span id="filterCount">共 0 个租户</span><div class="pagination"><button id="prevPage" aria-label="上一页">上一页</button><span id="pageIndicator">1 / 1</span><button id="nextPage" aria-label="下一页">下一页</button></div></div></div></section>
+  <section id="view-modules" class="hidden"><div class="notice-inline"><svg class="icon"><use href="#i-info"/></svg><div><strong>企业模块授权与员工岗位权限，是两层管理</strong>这里决定客户能用哪些业务模块。老板、生产、仓库、财务等岗位权限将在成员体系中独立配置。</div></div><div class="module-grid" id="moduleCards"></div><div class="panel"><div class="panel-head"><div><h2>按租户配置权限</h2><p>账号状态决定是否可用，模块授权决定可用范围。</p></div><select id="moduleFilter" aria-label="按授权模块筛选" style="width:170px;height:36px;font-size:12px"><option value="all">全部模块</option></select></div><div class="table-scroll"><table class="tenant-table"><thead><tr><th>租户 / 门店</th><th>使用状态</th><th>模块授权</th><th>操作</th></tr></thead><tbody id="moduleRows"></tbody></table></div></div></section>
+  <section id="view-settings" class="hidden"><div class="settings-grid"><div class="panel"><div class="panel-head"><div><h2>云环境连接</h2><p>当前控制台使用的真实云端环境</p></div><span class="badge active">已连接</span></div><div class="panel-body"><dl class="info-grid"><div class="info-item wide"><dt>环境 ID</dt><dd id="settingsEnv"></dd></div><div class="info-item"><dt>地域</dt><dd>上海</dd></div><div class="info-item"><dt>身份验证</dt><dd>管理口令</dd></div><div class="info-item wide"><dt>当前入口</dt><dd id="settingsHost"></dd></div><div class="info-item wide"><dt>数据来源</dt><dd>云数据库 · adminStats</dd></div></dl><button id="reconfigureBtn" class="with-icon" style="margin-top:24px"><svg class="icon"><use href="#i-settings"/></svg>重新配置连接</button></div></div><div class="panel"><div class="panel-head"><h2>使用与安全</h2></div><div class="panel-body"><ul class="settings-list"><li><strong>模块权限即时校验</strong>授权以云端为准，小程序回到前台时同步最新权限。</li><li><strong>客户数据按租户隔离</strong>平台操作需要管理口令，企业账号只能访问自己的数据。</li><li><strong>当前浏览器保存连接配置</strong>请在可信设备使用。退出登录后需重新输入管理口令。</li><li><strong>未完成模块不展示业务入口</strong>授权目录展示建设进度，待开发模块不等于已可使用。</li></ul></div></div></div></section>
+  </div></main>
 </div>
-
-<div class="card hidden" id="listCard">
-  <h2>租户列表（<span id="totalCount">0</span> 个）</h2>
-  <div class="muted">状态说明：试用中 = 还没开通（自建最多 3 名员工、3 条记录）；已开通 = 完整功能；已停用 = 只能看不能改。点“开通”立即生效，商家下次打开小程序就是新状态。</div>
-  <div class="table-wrap wide">
-  <table>
-    <thead><tr>
-      <th>用户 / 手机号</th><th>公司</th><th>状态</th><th>模块</th><th>执照</th>
-      <th class="num">款式</th><th class="num">工人</th><th class="num">记录</th>
-      <th>最近活跃</th><th>联系方式</th><th>操作</th>
-    </tr></thead>
-    <tbody id="tenantRows"></tbody>
-  </table>
-  </div>
-</div>
-
-<div class="card hidden" id="detailCard">
-  <h2>租户详情：<span id="detailPhone"></span> <span id="detailStatus"></span></h2>
-  <div id="detailInfo"></div>
-  <div id="licenseBox"></div>
-  <h2 style="margin-top:20px">功能模块（租户小程序里只显示已开通的模块）</h2>
-  <div class="modules" id="detailModules"></div>
-  <div class="row"><button class="primary" id="saveModulesBtn">保存模块设置</button><span class="msg" id="modulesMsg"></span></div>
-  <h2 style="margin-top:20px">款式 / 工人</h2>
-  <div id="detailPeople"></div>
-  <h2 style="margin-top:20px">最近记录（20 条）</h2>
-  <div id="detailRecords"></div>
-  <h2 style="margin-top:20px">月工资表（本页浏览器里算，与小程序同一套逻辑）</h2>
-  <div class="row">
-    <div><label>月份</label><input id="detailMonth" type="month"></div>
-    <div><button class="primary" id="calcBtn">算这个月</button>
-    <button id="exportBtn">导出该租户数据（记件工资数据.json）</button></div>
-  </div>
-  <div id="detailSummary"></div>
-</div>
-
+<div id="drawerBackdrop" class="drawer-backdrop hidden"></div><aside class="drawer hidden" id="detailCard" role="dialog" aria-modal="true" aria-label="租户详情" tabindex="-1"><div class="drawer-heading"><div class="drawer-top"><div><div class="drawer-kicker">TENANT / 租户详情</div><div class="drawer-title-line"><h2 id="detailPhone"></h2><span id="detailStatus" class="drawer-status"></span></div></div><button id="closeDetail" class="close-button" aria-label="关闭租户详情"><svg class="icon"><use href="#i-close"/></svg></button></div><div class="drawer-actions" id="detailActions"></div><div class="detail-tabs" role="group" aria-label="租户详情分类"><button data-detail-tab="profile" class="selected">基本资料</button><button data-detail-tab="business">业务数据</button><button data-detail-tab="permissions">模块权限</button></div></div><div class="drawer-content"><div id="detail-profile"><div class="panel"><div class="panel-head"><h3>账号与门店</h3></div><div class="panel-body" id="detailInfo"></div></div><div class="panel"><div class="panel-head"><h3>营业执照</h3></div><div class="panel-body" id="licenseBox"></div></div></div><div id="detail-business" class="hidden"><div id="detailPeople" class="detail-people"></div><div class="panel"><div class="panel-head"><div><h3>产量记录样本</h3><p>当前接口抽取最多 20 条，不保证是最新记录，非全部业务数据。</p></div></div><div id="detailRecords" class="table-scroll"></div></div><div class="panel"><div class="panel-head"><h3>样本记录工资试算</h3></div><div class="panel-body"><div class="calc-toolbar"><input id="detailMonth" type="month" aria-label="试算月份"><button id="calcBtn" class="primary">试算</button></div><p class="drawer-footnote">仅根据当前详情的最多 20 条记录试算。正式完整月工资请使用小程序工资模块。</p><div id="detailSummary"></div></div></div><button id="exportBtn" class="ghost small">下载当前详情快照（JSON，最多 20 条）</button></div><div id="detail-permissions" class="hidden"><div class="panel"><div class="panel-head"><div><h3>业务模块授权</h3><p>勾选后保存，小程序只显示已授权且已发布的模块。</p></div></div><div class="panel-body"><div id="detailModules"></div><div class="module-save-bar"><button id="saveModulesBtn" class="primary">保存权限</button><div id="modulesMsg" class="msg" role="status"></div></div></div></div><p class="drawer-footnote">可以撤销所有业务模块；历史数据保留。未发布模块仅展示建设状态，不会在小程序中提供入口。</p></div></div></aside>
+<dialog id="confirmDialog" class="confirm-dialog"><h2 id="confirmTitle"></h2><p id="confirmText"></p><div class="dialog-actions"><button id="confirmCancel">取消</button><button id="confirmAccept" class="primary">确认操作</button></div></dialog><div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 <script src="https://static.cloudbase.net/cloudbase-js-sdk/3.11.2/cloudbase.full.js"></script>
 <script>
-// ================= 算账逻辑（与 miniprogram/utils/wage.js 逐字一致）=================
-// 改算账逻辑只改 wage.js，改完同步复制到这里。规则：
-//   工资 = 底薪 + Σ（合格副数 × 登记时锁定的款式单价）；不合格不计工资；返工不重复算。
 function money(n) {
   return (Math.round(n * 100) / 100).toFixed(2);
 }
@@ -153,317 +96,59 @@ function buildSlipText(name, month, o) {
   lines.push('总副数 ' + o.done + '，合格 ' + o.ok + '，不合格 ' + o.bad + '（不合格不计工资）');
   return lines.join('\n');
 }
-// ================= 算账逻辑结束 =================
+var app=null,cfg={envId:'',accessKey:'',adminKey:''},currentDetail=null;
+var state={view:'overview',tenants:[],avatars:{},status:'all',query:'',page:1,module:'all',busy:false,detailToken:0};
+var MODULES=[{"key":"piecework","name":"记件工资","icon":"chart","ready":true,"description":"产量登记、工价管理、月工资与工资条。"},{"key":"orders","name":"订单管理","icon":"orders","ready":false,"description":"客户订单、交期跟进与履约进度。"},{"key":"inventory","name":"库存管理","icon":"box","ready":false,"description":"成品与材料、出入库、盘点及库存预警。"},{"key":"shipping","name":"发货管理","icon":"truck","ready":false,"description":"分批发货、物流单据与订单联动。"},{"key":"production","name":"生产管理","icon":"work","ready":false,"description":"生产任务、工序进度、报工与质检。"}];
+var VIEWS={overview:['运营总览','了解客户的使用情况，安排下一步运营工作。'],tenants:['租户管理','查看客户档案、业务用量与账号状态。'],modules:['功能权限','按企业需要组合模块，统一管理业务授权。'],settings:['连接设置','管理当前控制台的云环境连接。']};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function icon(name){return '<svg class="icon" aria-hidden="true"><use href="#i-'+name+'"/></svg>'}
+function count(n){return Number(n)||0}
+function fmtTime(t){if(!t)return '—';var d=new Date(t);return isNaN(d.getTime())?'—':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function tenantName(t){return t.profile&&t.profile.displayName||t.companyName||t.phone||'待完善资料'}
+function modulesOf(t){return Array.isArray(t.modules)?t.modules:['piecework']}
+function moduleNames(mods){return (mods||[]).map(function(k){var m=MODULES.find(function(x){return x.key===k});return m?m.name:k}).join('、')||'未授权'}
+function statusBadge(status){var s=['active','trial','suspended'].indexOf(status)>=0?status:'trial';return '<span class="badge '+s+'">'+({active:'已开通',trial:'试用中',suspended:'已停用'})[s]+'</span>'}
+function moduleChips(t){return modulesOf(t).map(function(k){var m=MODULES.find(function(x){return x.key===k});return '<span class="module-chip">'+esc(m?m.name:k)+(m&&!m.ready?' · 待发布':'')+'</span>'}).join('')||'<span class="muted">未授权业务模块</span>'}
+function tenantIdentity(t){var image=t.profile&&state.avatars[t.profile.avatarFileID];return '<div class="tenant-cell"><div class="tenant-avatar">'+(image?'<img alt="" src="'+esc(image)+'">':esc(tenantName(t).slice(0,1)))+'</div><div><div class="tenant-name">'+esc(tenantName(t))+'</div><div class="tenant-caption">'+esc(t.companyName||t.phone||'未填写门店信息')+'</div></div></div>'}
+function usages(t){return '<div class="usage-counts"><span><strong>'+count(t.workerCount)+'</strong>工人</span><span><strong>'+count(t.styleCount)+'</strong>款式</span><span><strong>'+count(t.recordCount)+'</strong>记录</span></div>'}
+function emptyRow(cols,text){return '<tr><td colspan="'+cols+'"><div class="empty-state">'+icon('users')+'<h3>'+esc(text)+'</h3><p>可调整筛选条件，或刷新云端数据。</p></div></td></tr>'}
+function detailButton(t,tab){return '<button class="small '+(tab==='permissions'?'primary':'')+'" data-act="detail" data-tab="'+(tab||'profile')+'" data-id="'+esc(t.tenantId)+'">'+(tab==='permissions'?'配置权限':'查看详情')+'</button>'}
+function loadCfg(){cfg.envId=localStorage.getItem('jjg_admin_envId')||$('envId').value;cfg.accessKey=localStorage.getItem('jjg_admin_accessKey')||'';cfg.adminKey=localStorage.getItem('jjg_admin_key')||'';if(cfg.envId!=='cloud1-d4gzjyeo83019bad3'){cfg.envId='cloud1-d4gzjyeo83019bad3';cfg.accessKey=''}$('envId').value=cfg.envId;$('accessKey').value=cfg.accessKey;$('adminKey').value=cfg.adminKey;$('connectionConfig').open=!cfg.accessKey}
+function saveCfg(){cfg={envId:$('envId').value.trim(),accessKey:$('accessKey').value.trim(),adminKey:$('adminKey').value.trim()};localStorage.setItem('jjg_admin_envId',cfg.envId);localStorage.setItem('jjg_admin_accessKey',cfg.accessKey);localStorage.setItem('jjg_admin_key',cfg.adminKey)}
+function connectionError(error){var raw=String(error&&(error.message||error.code)||error);if(/Failed to fetch|Load failed|NetworkError|NETWORK_ERROR/i.test(raw))return '网络或跨域请求受阻。请使用腾讯云托管的后台入口，检查网络后重试。当前域名：'+location.hostname;if(/EXCEED_AUTHORITY|PERMISSION_DENIED|Permission denied|exceeds granted authority/i.test(raw))return '云端权限拒绝访问 adminStats，请核对该函数调用规则。';return '连接失败：'+raw}
+async function callAdmin(data){if(!app)throw Error('请先登录管理后台。');var r=await app.callFunction({name:'adminStats',data:Object.assign({adminKey:cfg.adminKey},data)});return r.result||{}}
+function checkResult(r){if(r.code==='OK')return;if(r.code==='AUTH_FAILED')throw Error('管理口令不正确，请重新输入。');if(r.code==='NOT_CONFIGURED')throw Error('云端尚未配置管理口令，请先配置 adminStats 的 ADMIN_KEY。');throw Error(r.message||r.code||'云端返回异常，请重试。')}
+async function connect(e){if(e)e.preventDefault();if(state.busy)return;saveCfg();if(!cfg.envId||!cfg.accessKey||!cfg.adminKey){$('connMsg').className='msg err';$('connMsg').textContent='请填写管理口令，并完成云环境连接配置。';$('connectionConfig').open=!cfg.accessKey;return}state.busy=true;$('connectBtn').disabled=true;$('connectBtn').textContent='正在验证…';$('connMsg').className='msg';$('connMsg').textContent='正在验证管理身份…';try{if(!window.cloudbase||typeof cloudbase.init!=='function')throw Error('云开发组件未加载，请刷新页面。');app=cloudbase.init({env:cfg.envId,region:'ap-shanghai',accessKey:cfg.accessKey});await loadTenants();$('loginScreen').classList.add('hidden');$('appShell').classList.remove('hidden');$('connMsg').className='msg ok';$('connMsg').textContent='已连接。';$('settingsEnv').textContent=cfg.envId;$('settingsHost').textContent=location.hostname;$('todayLabel').textContent=new Date().toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric'});navigate('overview')}catch(error){app=null;state.tenants=[];closeDetail();$('appShell').classList.add('hidden');$('loginScreen').classList.remove('hidden');$('refreshBtn').disabled=true;$('connMsg').className='msg err';$('connMsg').textContent=connectionError(error)}finally{state.busy=false;$('connectBtn').disabled=false;$('connectBtn').textContent='登录管理后台'}}
+async function loadTenants(){var r=await callAdmin({});checkResult(r);state.tenants=r.tenants||[];state.avatars={};var fileIDs=state.tenants.map(function(t){return t.profile&&t.profile.avatarFileID}).filter(Boolean);if(fileIDs.length){try{var files=await app.getTempFileURL({fileList:fileIDs});(files.fileList||[]).forEach(function(f){if(/^https?:\/\//.test(f.tempFileURL||''))state.avatars[f.fileID]=f.tempFileURL})}catch(e){/* 缺头像不影响租户列表 */}}$('totalCount').textContent=state.tenants.length;$('refreshBtn').disabled=false;$('syncLabel').textContent='更新于 '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});renderAll();return true}
+function navigate(view){if(!VIEWS[view])return;state.view=view;Object.keys(VIEWS).forEach(function(k){$('view-'+k).classList.toggle('hidden',k!==view)});document.querySelectorAll('.nav-button').forEach(function(b){b.classList.toggle('active',b.dataset.view===view)});$('pageTitle').textContent=VIEWS[view][0];$('pageCaption').textContent=VIEWS[view][1];$('breadcrumbTitle').textContent=VIEWS[view][0];$('sidebar').classList.remove('open');if(window.scrollTo)window.scrollTo({top:0,behavior:'instant'})}
+function filteredTenants(){var q=state.query.toLowerCase();return state.tenants.filter(function(t){return (state.status==='all'||(t.status||'trial')===state.status)&&(!q||[tenantName(t),t.companyName,t.phone,t.contact&&t.contact.email,t.contact&&t.contact.phone].join(' ').toLowerCase().includes(q))})}
+function renderTenants(){var data=filteredTenants(),pages=Math.max(1,Math.ceil(data.length/10));state.page=Math.max(1,Math.min(state.page,pages));$('tenantRows').innerHTML=data.slice((state.page-1)*10,state.page*10).map(function(t){return '<tr><td>'+tenantIdentity(t)+'</td><td>'+statusBadge(t.status)+'</td><td>'+moduleChips(t)+'</td><td>'+usages(t)+'</td><td class="muted">'+fmtTime(t.lastActiveAt)+'</td><td>'+detailButton(t)+'</td></tr>'}).join('')||emptyRow(6,'没有符合条件的租户');$('filterCount').textContent='共 '+data.length+' 个租户';$('pageIndicator').textContent=state.page+' / '+pages;$('prevPage').disabled=state.page<=1;$('nextPage').disabled=state.page>=pages}
+function renderOverview(){var rows=state.tenants,total=rows.length,active=rows.filter(function(t){return t.status==='active'}).length,trial=rows.filter(function(t){return !t.status||t.status==='trial'}).length,suspended=total-active-trial;var weekly=rows.filter(function(t){var ago=Date.now()-new Date(t.lastActiveAt).getTime();return ago>=0&&ago<7*86400000}).length;var stats=[['租户总数',total,'当前已加载的客户','users'],['已开通',active,'可使用已授权的业务模块','shield'],['试用中',trial,'关注试用体验与开通需求','chart'],['近 7 日活跃',weekly,'按最近活跃时间统计','refresh']];$('overviewStats').innerHTML=stats.map(function(s,i){return '<div class="stat-card '+(!i?'featured':'')+'"><div class="stat-top">'+s[0]+icon(s[3])+'</div><div class="stat-value">'+s[1]+'</div><div class="stat-sub">'+s[2]+'</div></div>'}).join('');var p1=total?active/total*100:0,p2=total?(active+trial)/total*100:0;$('statusChart').innerHTML='<div class="status-overview"><div class="ring" role="img" aria-label="已开通 '+active+'，试用中 '+trial+'，已停用 '+suspended+'" style="--stop1:'+p1+'%;--stop2:'+p2+'%"><div class="ring-center"><strong>'+total+'</strong><span>个租户</span></div></div><div class="legend">'+[['已开通',active,'#435b48'],['试用中',trial,'#bd8e58'],['已停用',suspended,'#d9ddd2']].map(function(s){return '<div class="legend-row"><i class="swatch" style="background:'+s[2]+'"></i>'+s[0]+'<strong>'+s[1]+'</strong></div>'}).join('')+'</div></div>';var usage=[['产量记录',rows.reduce(function(n,t){return n+count(t.recordCount)},0),'#607652'],['员工档案',rows.reduce(function(n,t){return n+count(t.workerCount)},0),'#9cae8b'],['已建款式',rows.reduce(function(n,t){return n+count(t.styleCount)},0),'#ba9a70']];var max=Math.max.apply(null,usage.map(function(x){return x[1]}).concat([1]));$('usageChart').innerHTML=usage.map(function(u){return '<div class="usage-row"><div class="usage-label"><span>'+u[0]+'</span><strong>'+u[1]+'</strong></div><div class="track"><div class="bar" style="width:'+u[1]/max*100+'%;background:'+u[2]+'"></div></div></div>'}).join('')+'<p class="caption">反映已保存的数据规模，不代表销售额或订单量。</p>';$('recentRows').innerHTML=rows.slice().sort(function(a,b){return (new Date(b.lastActiveAt).getTime()||0)-(new Date(a.lastActiveAt).getTime()||0)}).slice(0,5).map(function(t){return '<tr><td>'+tenantIdentity(t)+'</td><td>'+statusBadge(t.status)+'</td><td>'+usages(t)+'</td><td class="muted">'+fmtTime(t.lastActiveAt)+'</td><td>'+detailButton(t)+'</td></tr>'}).join('')||emptyRow(5,'暂时没有租户');$('listScope').textContent=total>=100?'当前接口最多加载最近活跃的 100 个租户；以上统计仅覆盖已加载范围。':'以上统计来自当前云端返回的 '+total+' 个租户，不包含未接入业务模块的数据。'}
+function renderModuleView(){$('moduleCards').innerHTML=MODULES.map(function(m){var n=state.tenants.filter(function(t){return modulesOf(t).includes(m.key)}).length;return '<article class="module-card"><div class="module-card-top"><div class="icon-box">'+icon(m.icon)+'</div><span class="phase-label '+(m.ready?'ready':'')+'">'+(m.ready?'已发布':'待开发')+'</span></div><h3>'+m.name+'</h3><p>'+m.description+'</p><div class="module-card-bottom"><span><strong>'+n+'</strong>个租户已授权</span><button class="text-link" data-filter-module="'+m.key+'">查看租户 →</button></div></article>'}).join('');var rows=state.tenants.filter(function(t){return state.module==='all'||modulesOf(t).includes(state.module)});$('moduleRows').innerHTML=rows.map(function(t){return '<tr><td>'+tenantIdentity(t)+'</td><td>'+statusBadge(t.status)+'</td><td>'+moduleChips(t)+'</td><td>'+detailButton(t,'permissions')+'</td></tr>'}).join('')||emptyRow(4,'没有该模块的授权租户')}
+function renderAll(){renderOverview();renderTenants();renderModuleView()}
+function selectDetailTab(tab){['profile','business','permissions'].forEach(function(k){$('detail-'+k).classList.toggle('hidden',k!==tab)});document.querySelectorAll('[data-detail-tab]').forEach(function(b){b.classList.toggle('selected',b.dataset.detailTab===tab)})}
+function info(label,value,wide){return '<div class="info-item '+(wide?'wide':'')+'"><dt>'+label+'</dt><dd>'+esc(value||'未填写')+'</dd></div>'}
+async function showDetail(id,tab){var token=++state.detailToken;try{var r=await callAdmin({tenantId:id});checkResult(r);if(token!==state.detailToken||!app)return;currentDetail=r;var t=r.tenant;$('detailPhone').textContent=tenantName(t);$('detailStatus').innerHTML=statusBadge(t.status);$('detailActions').innerHTML=['active','trial','suspended'].filter(function(s){return s!==(t.status||'trial')}).map(function(s){return '<button class="small '+(s==='suspended'?'danger':s==='active'?'primary':'')+'" data-status-change="'+s+'">'+({active:'开通账号',trial:'恢复试用',suspended:'停用账号'})[s]+'</button>'}).join('');$('detailInfo').innerHTML='<dl class="info-grid">'+info('姓名 / 昵称',t.profile&&t.profile.displayName)+info('登录方式',t.lastLoginMethod==='wechat'?'微信登录':'手机号登录')+info('门店 / 公司',t.companyName)+info('手机号',t.phone||t.contact&&t.contact.phone)+info('联系邮箱',t.contact&&t.contact.email)+info('最近登录',fmtTime(t.lastLoginAt))+info('注册时间',fmtTime(t.createdAt))+info('最近活跃',fmtTime(t.lastActiveAt))+info('账号编号',t.tenantId||t._id,true)+'</dl>';renderModules(t.modules);$('licenseBox').innerHTML='<p class="muted">'+(t.license&&t.license.fileID?'正在读取营业执照…':'该租户尚未上传营业执照。')+'</p>';$('detailPeople').innerHTML=[['款式',r.styles||[],function(x){return '¥'+money(x.price)}],['员工',r.workers||[],function(x){return '底薪 ¥'+money(x.base)}]].map(function(group){return '<div class="panel"><div class="panel-head"><h3>'+group[0]+' · '+group[1].length+'</h3></div><div class="panel-body">'+(group[1].slice(0,10).map(function(x){return '<div class="people-item"><strong>'+esc(x.name)+'</strong><span>'+group[2](x)+'</span></div>'}).join('')||'<p class="muted">暂无数据</p>')+(group[1].length>10?'<p class="caption">这里只展示前 10 项。</p>':'')+'</div></div>'}).join('');$('detailRecords').innerHTML='<table class="records-table"><thead><tr><th>日期</th><th>工人 / 款式</th><th class="num">完成 / 合格</th><th class="num">计件工资</th></tr></thead><tbody>'+((r.records||[]).map(function(x){return '<tr><td>'+esc(x.date)+'</td><td><strong>'+esc(x.worker)+'</strong><div class="muted">'+esc(x.style)+'</div></td><td class="num">'+count(x.done)+' / '+count(x.ok)+'</td><td class="num">¥'+money(x.ok*x.rate)+'</td></tr>'}).join('')||'<tr><td colspan="4" class="empty-state">暂无产量记录</td></tr>')+'</tbody></table>';$('detailMonth').value=new Date().toISOString().slice(0,7);$('detailSummary').innerHTML='';selectDetailTab(tab||'profile');$('detailCard').classList.remove('hidden');$('drawerBackdrop').classList.remove('hidden');document.body.style.overflow='hidden';$('detailCard').focus();if(t.license&&t.license.fileID){try{var urls=await app.getTempFileURL({fileList:[t.license.fileID]});if(token!==state.detailToken)return;var u=urls.fileList&&urls.fileList[0]&&urls.fileList[0].tempFileURL;$('licenseBox').innerHTML=/^https?:\/\//.test(u||'')?'<p class="muted">上传于 '+fmtTime(t.license.uploadedAt)+'</p><img class="license-img" src="'+esc(u)+'" alt="租户上传的营业执照">':'<p class="muted">执照已上传，暂时无法读取图片。</p>'}catch(e){if(token===state.detailToken)$('licenseBox').innerHTML='<p class="muted">执照已上传，暂时无法读取图片。</p>'}}}catch(e){toast('读取详情失败：'+e.message,true)}}
+function closeDetail(){state.detailToken++;currentDetail=null;$('detailCard').classList.add('hidden');$('drawerBackdrop').classList.add('hidden');document.body.style.overflow=''}
+function renderModules(mods){var cur=Array.isArray(mods)?mods:['piecework'];$('detailModules').innerHTML=MODULES.map(function(m){return '<label class="module-choice"><input type="checkbox" value="'+m.key+'"'+(cur.includes(m.key)?' checked':'')+(!m.ready?' disabled':'')+'><span class="choice-text"><strong>'+m.name+'</strong><small>'+m.description+'</small></span><span class="phase-label '+(m.ready?'ready':'')+'">'+(m.ready?'已发布':'待开发')+'</span></label>'}).join('');$('modulesMsg').textContent=''}
+async function saveModules(){if(!currentDetail||$('saveModulesBtn').disabled)return;var selected=Array.from(document.querySelectorAll('#detailModules input:checked')).map(function(x){return x.value});var previous=modulesOf(currentDetail.tenant);if(JSON.stringify(previous.slice().sort())===JSON.stringify(selected.slice().sort())){toast('权限没有变化');return}var tenant=currentDetail.tenant;if(!await askConfirm('保存模块权限？','将 '+tenantName(tenant)+' 的业务授权调整为：'+moduleNames(selected)+'。撤销模块不会删除历史数据。'))return;$('saveModulesBtn').disabled=true;$('modulesMsg').className='msg';$('modulesMsg').textContent='正在保存…';try{var r=await callAdmin({action:'setModules',tenantId:tenant.tenantId||tenant._id,modules:selected});checkResult(r);if(!Array.isArray(r.modules))throw Error('云端版本不支持模块授权，请更新 adminStats。');tenant.modules=r.modules;if(currentDetail&&currentDetail.tenant===tenant){$('modulesMsg').className='msg ok';$('modulesMsg').textContent='已保存，小程序下次同步时生效。'}await loadTenants();toast('模块权限已保存')}catch(e){$('modulesMsg').className='msg err';$('modulesMsg').textContent=e.message}finally{$('saveModulesBtn').disabled=false}}
+var pendingConfirm=null;
+function askConfirm(title,text){if(pendingConfirm)return Promise.resolve(false);$('confirmTitle').textContent=title;$('confirmText').textContent=text;$('confirmDialog').showModal();return new Promise(function(resolve){pendingConfirm=resolve})}
+function finishConfirm(ok){$('confirmDialog').close();var resolve=pendingConfirm;pendingConfirm=null;if(resolve)resolve(ok)}
+async function changeStatus(status){if(!currentDetail)return;var tenant=currentDetail.tenant,id=tenant.tenantId||tenant._id;var label={active:'开通',trial:'恢复试用',suspended:'停用'}[status];if(!label||!await askConfirm(label+'这个账号？',tenantName(tenant)+'：'+(status==='suspended'?'停用后不能新增或修改业务数据，历史数据保留。':'账号状态将变更为“'+label+'”，模块授权保持原样。')))return;try{var r=await callAdmin({action:'setStatus',tenantId:id,status:status});checkResult(r);await loadTenants();if(currentDetail&&currentDetail.tenant===tenant)await showDetail(id);toast('账号已'+label)}catch(e){toast('操作失败：'+e.message,true)}}
+function calcDetailMonth(){if(!currentDetail)return;var month=$('detailMonth').value;if(!month)return;var out=calcMonth(currentDetail.workers||[],currentDetail.records||[],month);$('detailSummary').innerHTML='<div class="table-scroll"><table class="records-table"><thead><tr><th>工人</th><th class="num">合格量</th><th class="num">计件</th><th class="num">底薪</th><th class="num">试算应发</th></tr></thead><tbody>'+Object.keys(out).map(function(n){var x=out[n];return '<tr><td>'+esc(n)+'</td><td class="num">'+x.ok+'</td><td class="num">¥'+money(x.piece)+'</td><td class="num">¥'+money(x.base)+'</td><td class="num">¥'+money(x.piece+x.base)+'</td></tr>'}).join('')+'</tbody></table></div>'}
+function exportDetail(){if(!currentDetail)return;var snapshot={scope:'当前详情快照，最多20条记录，不是完整备份',exportedAt:new Date().toISOString(),tenantId:currentDetail.tenant.tenantId,styles:currentDetail.styles,workers:currentDetail.workers,records:currentDetail.records};var url=URL.createObjectURL(new Blob([JSON.stringify(snapshot,null,2)],{type:'application/json'}));var a=document.createElement('a');a.href=url;a.download='甲账通-详情快照.json';a.click();URL.revokeObjectURL(url)}
+var toastTimer;
+function toast(text,error){$('toast').textContent=text;$('toast').className='toast'+(error?' error':'');clearTimeout(toastTimer);toastTimer=setTimeout(function(){$('toast').classList.add('hidden')},4000)}
+function logout(configure){closeDetail();app=null;cfg.adminKey='';state.tenants=[];state.avatars={};$('adminKey').value='';localStorage.removeItem('jjg_admin_key');$('appShell').classList.add('hidden');$('loginScreen').classList.remove('hidden');$('connMsg').textContent='';$('refreshBtn').disabled=true;$('connectionConfig').open=!!configure;$('adminKey').focus()}
+$('loginForm').addEventListener('submit',connect);
+$('togglePassword').addEventListener('click',function(){var hidden=$('adminKey').type==='password';$('adminKey').type=hidden?'text':'password';this.setAttribute('aria-label',hidden?'隐藏管理口令':'显示管理口令')});
+$('refreshBtn').addEventListener('click',async function(){if(this.disabled)return;this.disabled=true;try{await loadTenants();toast('已同步最新云端数据')}catch(e){toast(e.message,true)}finally{this.disabled=false}});
+document.addEventListener('click',function(e){var nav=e.target.closest('[data-view]');if(nav){navigate(nav.dataset.view);return}var status=e.target.closest('[data-status]');if(status){state.status=status.dataset.status;state.page=1;document.querySelectorAll('[data-status]').forEach(function(b){b.classList.toggle('selected',b===status)});renderTenants();return}var detail=e.target.closest('[data-act="detail"]');if(detail){showDetail(detail.dataset.id,detail.dataset.tab);return}var tab=e.target.closest('[data-detail-tab]');if(tab){selectDetailTab(tab.dataset.detailTab);return}var module=e.target.closest('[data-filter-module]');if(module){state.module=module.dataset.filterModule;$('moduleFilter').value=state.module;renderModuleView();return}var action=e.target.closest('[data-status-change]');if(action)changeStatus(action.dataset.statusChange)});
+$('tenantSearch').addEventListener('input',function(){state.query=this.value.trim();state.page=1;renderTenants()});$('moduleFilter').addEventListener('change',function(){state.module=this.value;renderModuleView()});$('prevPage').addEventListener('click',function(){state.page--;renderTenants()});$('nextPage').addEventListener('click',function(){state.page++;renderTenants()});$('closeDetail').addEventListener('click',closeDetail);$('drawerBackdrop').addEventListener('click',closeDetail);$('calcBtn').addEventListener('click',calcDetailMonth);$('exportBtn').addEventListener('click',exportDetail);$('saveModulesBtn').addEventListener('click',saveModules);$('confirmCancel').addEventListener('click',function(){finishConfirm(false)});$('confirmAccept').addEventListener('click',function(){finishConfirm(true)});$('confirmDialog').addEventListener('cancel',function(e){e.preventDefault();finishConfirm(false)});$('logoutBtn').addEventListener('click',function(){logout(false)});$('reconfigureBtn').addEventListener('click',function(){logout(true)});$('menuBtn').addEventListener('click',function(){$('sidebar').classList.toggle('open')});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pendingConfirm)closeDetail();if(e.key==='Tab'&&!$('detailCard').classList.contains('hidden')){var nodes=Array.from($('detailCard').querySelectorAll('button,input,select,[tabindex]')).filter(function(n){return !n.disabled&&n.getClientRects().length});if(!nodes.length)return;var first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&(document.activeElement===first||document.activeElement===$('detailCard'))){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+$('moduleFilter').innerHTML='<option value="all">全部模块</option>'+MODULES.map(function(m){return '<option value="'+m.key+'">'+m.name+'</option>'}).join('');loadCfg();
 
-var app = null;
-var cfg = { envId: '', accessKey: '', adminKey: '' };
-var currentDetail = null; // { tenant, styles, workers, records }
-
-function $(id) { return document.getElementById(id); }
-function esc(s) {
-  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-  });
-}
-function fmtTime(t) {
-  if (!t) return '—';
-  var d = new Date(t);
-  if (isNaN(d.getTime())) return String(t);
-  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' +
-    String(d.getDate()).padStart(2, '0') + ' ' + String(d.getHours()).padStart(2, '0') + ':' +
-    String(d.getMinutes()).padStart(2, '0');
-}
-function statusBadge(status) {
-  if (status === 'active') return '<span class="badge active">已开通</span>';
-  if (status === 'suspended') return '<span class="badge suspended">已停用</span>';
-  return '<span class="badge trial">试用中</span>';
-}
-var MODULES = [
-  { key: 'piecework', name: '记件报工' },
-  { key: 'orders', name: '订单' },
-  { key: 'inventory', name: '库存' },
-  { key: 'shipping', name: '发货' },
-  { key: 'production', name: '生产' }
-];
-function moduleNames(mods) {
-  var list = (mods && mods.length) ? mods : ['piecework'];
-  return list.map(function (k) {
-    var m = MODULES.filter(function (x) { return x.key === k; })[0];
-    return m ? m.name : k;
-  }).join('、');
-}
-
-function loadCfg() {
-  cfg.envId = localStorage.getItem('jjg_admin_envId') || '';
-  cfg.accessKey = localStorage.getItem('jjg_admin_accessKey') || '';
-  cfg.adminKey = localStorage.getItem('jjg_admin_key') || '';
-  // 只有切换环境才清理旧访问密钥；JWT 的环境信息经过编码，不能直接搜明文。
-  if (cfg.envId && cfg.envId !== 'cloud1-d4gzjyeo83019bad3') {
-    cfg.envId = '';
-    cfg.accessKey = '';
-    try {
-      localStorage.removeItem('jjg_admin_envId');
-      localStorage.removeItem('jjg_admin_accessKey');
-    } catch (e) {}
-  }
-  // 没存过时用页面上填好的默认值（环境 ID 默认 cloud1）
-  if (!cfg.envId) cfg.envId = $('envId').value || '';
-  if (!cfg.accessKey) cfg.accessKey = $('accessKey').value || '';
-  $('envId').value = cfg.envId;
-  $('accessKey').value = cfg.accessKey;
-  $('adminKey').value = cfg.adminKey;
-}
-function saveCfg() {
-  cfg.envId = $('envId').value.trim();
-  cfg.accessKey = $('accessKey').value.trim();
-  cfg.adminKey = $('adminKey').value.trim();
-  localStorage.setItem('jjg_admin_envId', cfg.envId);
-  localStorage.setItem('jjg_admin_accessKey', cfg.accessKey);
-  localStorage.setItem('jjg_admin_key', cfg.adminKey);
-}
-
-async function callAdmin(data) {
-  if (!app) throw new Error('还没连接：先填好三项点“保存并连接”。');
-  var res = await app.callFunction({ name: 'adminStats', data: Object.assign({ adminKey: cfg.adminKey }, data) });
-  return res.result || {};
-}
-
-function connectionError(error) {
-  var raw = String(error && (error.message || error.code) || error);
-  if (/Failed to fetch|Load failed|NetworkError|NETWORK_ERROR/i.test(raw)) {
-    return '连接被网络或跨域配置阻挡：请在云开发控制台 → HTTP 访问 → 跨域设置中允许当前后台域名 ' + location.hostname + '。若已配置，请检查网络或代理；当前尚未验证管理口令。';
-  }
-  if (/EXCEED_AUTHORITY|PERMISSION_DENIED|Permission denied|exceeds granted authority/i.test(raw)) {
-    return '云端权限规则拒绝访问：adminStats 尚未允许网页使用的 Publishable Key 角色调用。请检查该函数安全规则；管理口令仍由函数内部校验，不要修改数据库权限。';
-  }
-  return '连接失败：' + raw;
-}
-
-async function connect() {
-  saveCfg();
-  var msg = $('connMsg');
-  if (!cfg.envId || !cfg.accessKey || !cfg.adminKey) {
-    msg.className = 'msg err';
-    msg.textContent = '三项都要填：环境 ID、Publishable Key、管理口令。';
-    return;
-  }
-  msg.className = 'msg';
-  msg.textContent = '正在连接…';
-  try {
-    if (!window.cloudbase || typeof window.cloudbase.init !== 'function') {
-      throw new Error('云开发组件加载失败，请刷新页面后重试。');
-    }
-    // Publishable Key 本身代表匿名角色，不创建额外匿名用户。
-    app = cloudbase.init({ env: cfg.envId, region: 'ap-shanghai', accessKey: cfg.accessKey });
-    if (await loadTenants() === false) {
-      app = null;
-      $('refreshBtn').disabled = true;
-      return;
-    }
-    $('refreshBtn').disabled = false;
-    msg.className = 'msg ok';
-    msg.textContent = '已连接。';
-  } catch (e) {
-    app = null;
-    msg.className = 'msg err';
-    msg.textContent = connectionError(e);
-  }
-}
-
-async function loadTenants() {
-  var r = await callAdmin({});
-  if (r.code === 'NOT_CONFIGURED') {
-    $('connMsg').className = 'msg err';
-    $('connMsg').textContent = '云函数 adminStats 还没设 ADMIN_KEY 环境变量：控制台 → 云函数 → adminStats → 环境变量里新增，设好后重新部署一次该云函数。';
-    return false;
-  }
-  if (r.code === 'AUTH_FAILED') {
-    $('connMsg').className = 'msg err';
-    $('connMsg').textContent = '管理口令不对：检查上面填的口令是否与云函数环境变量 ADMIN_KEY 一致。';
-    return false;
-  }
-  if (r.code !== 'OK') {
-    $('connMsg').className = 'msg err';
-    $('connMsg').textContent = '读取失败：' + (r.message || r.code || '未知错误');
-    return false;
-  }
-  var avatars = {};
-  var fileIDs = (r.tenants || []).map(function (t) { return t.profile && t.profile.avatarFileID; }).filter(Boolean);
-  if (fileIDs.length) {
-    try {
-      var files = await app.getTempFileURL({ fileList: fileIDs });
-      (files.fileList || []).forEach(function (f) { if (/^https?:\/\//.test(f.tempFileURL || '')) avatars[f.fileID] = f.tempFileURL; });
-    } catch (e) { /* 头像暂时读不到不阻挡列表 */ }
-  }
-  $('totalCount').textContent = r.total;
-  var rows = (r.tenants || []).map(function (t) {
-    var contact = t.contact ? [t.contact.phone || '', t.contact.email || '', t.contact.wechat ? '旧微信号：' + t.contact.wechat : ''].filter(Boolean).join(' / ') : '—';
-    var lic = t.hasLicense ? '有 ✓' : '无';
-    var name = (t.profile && t.profile.displayName) || t.companyName || (t.phone ? '手机号用户' : '待完善资料');
-    var avatar = t.profile && avatars[t.profile.avatarFileID];
-    var identity = '<div style="display:flex;align-items:center;gap:10px">' + (avatar ? '<img src="' + esc(avatar) + '" alt="用户头像" style="width:36px;height:36px;border-radius:50%;object-fit:cover">' : '') + '<div><strong>' + esc(name) + '</strong><div class="muted">' + esc(t.phone || '未提供手机号') + '</div><div class="muted">' + (t.loginMethod === 'wechat' ? '微信登录' : '手机号登录') + '</div></div></div>';
-    var btns = '<button class="small" data-act="detail" data-id="' + esc(t.tenantId) + '">详情</button> ';
-    if (t.status !== 'active') btns += '<button class="small primary" data-act="active" data-id="' + esc(t.tenantId) + '">开通</button> ';
-    if (t.status !== 'suspended') btns += '<button class="small danger" data-act="suspended" data-id="' + esc(t.tenantId) + '">停用</button> ';
-    if (t.status !== 'trial') btns += '<button class="small" data-act="trial" data-id="' + esc(t.tenantId) + '">恢复试用</button>';
-    return '<tr><td>' + identity + '</td><td>' + esc(t.companyName || '—') + '</td>' +
-      '<td>' + statusBadge(t.status) + '</td><td>' + esc(moduleNames(t.modules)) + '</td><td>' + lic + '</td>' +
-      '<td class="num">' + t.styleCount + '</td><td class="num">' + t.workerCount + '</td><td class="num">' + t.recordCount + '</td>' +
-      '<td>' + fmtTime(t.lastActiveAt) + '</td><td>' + esc(contact) + '</td><td>' + btns + '</td></tr>';
-  }).join('');
-  $('tenantRows').innerHTML = rows || '<tr><td colspan="11" class="muted">还没有租户：等商家登录小程序后，这里会出现。</td></tr>';
-  $('listCard').classList.remove('hidden');
-  return true;
-}
-
-async function showDetail(tenantId) {
-  var r = await callAdmin({ tenantId: tenantId });
-  if (r.code !== 'OK') {
-    alert('读取详情失败：' + (r.message || r.code || '未知错误'));
-    return;
-  }
-  currentDetail = r;
-  var t = r.tenant;
-  $('detailPhone').textContent = (t.profile && t.profile.displayName) || t.companyName || t.phone || '待完善资料';
-  $('detailStatus').innerHTML = statusBadge(t.status || 'trial');
-  $('detailInfo').innerHTML =
-    '<div>姓名 / 昵称：' + esc((t.profile && t.profile.displayName) || '未填') + '</div>' +
-    '<div>账号编号：' + esc(t.tenantId || t._id) + '</div>' +
-    '<div>登录方式：' + (t.lastLoginMethod === 'wechat' ? '微信登录' : '手机号登录') + '　最近登录：' + fmtTime(t.lastLoginAt) + '</div>' +
-    '<div>公司：' + esc(t.companyName || '未填') + '</div>' +
-    '<div>注册时间：' + fmtTime(t.createdAt) + '　最近活跃：' + fmtTime(t.lastActiveAt) +
-    (t.activatedAt ? '　开通时间：' + fmtTime(t.activatedAt) : '') + '</div>' +
-    '<div>联系方式：' + esc(t.contact ? [t.contact.phone || '', t.contact.email || '', t.contact.wechat ? '旧微信号：' + t.contact.wechat : ''].filter(Boolean).join(' / ') || '未留' : '未留') + '</div>';
-  renderModules(t.modules);
-  var lic = t.license && t.license.fileID;
-  if (lic) {
-    $('licenseBox').innerHTML = '<div class="muted">营业执照（上传于 ' + fmtTime(t.license.uploadedAt) + '，v1 只展示、不自动核验）：</div><div class="muted">正在取图…</div>';
-    try {
-      var urls = await app.getTempFileURL({ fileList: [lic] });
-      var u = urls.fileList && urls.fileList[0] && urls.fileList[0].tempFileURL;
-      $('licenseBox').innerHTML = '<div class="muted">营业执照（上传于 ' + fmtTime(t.license.uploadedAt) + '，v1 只展示、不自动核验）：</div>' +
-        (u ? '<img class="license-img" src="' + esc(u) + '">' : '<div class="muted">图取不出来：检查云存储权限规则是否允许读。</div>');
-    } catch (e) {
-      $('licenseBox').innerHTML = '<div class="muted">营业执照已上传，但取图失败：' + esc(e.message || e) + '</div>';
-    }
-  } else {
-    $('licenseBox').innerHTML = '<div class="muted">营业执照：未上传。</div>';
-  }
-  $('detailPeople').innerHTML =
-    '<div class="muted">款式（' + (r.styles || []).length + '）：' +
-    (r.styles || []).map(function (s) { return esc(s.name) + ' ¥' + money(s.price); }).join('、') + '</div>' +
-    '<div class="muted">工人（' + (r.workers || []).length + '）：' +
-    (r.workers || []).map(function (w) { return esc(w.name) + '（底薪 ¥' + money(w.base) + '）'; }).join('、') + '</div>';
-  $('detailRecords').innerHTML = '<div class="table-wrap"><table><thead><tr><th>日期</th><th>工人</th><th>款式</th><th class="num">完成/合格</th><th class="num">计件</th></tr></thead><tbody>' +
-    (r.records || []).map(function (rec) {
-      return '<tr><td>' + esc(rec.date) + '</td><td>' + esc(rec.worker) + '</td><td>' + esc(rec.style) + '</td>' +
-        '<td class="num">' + rec.done + '/' + rec.ok + '</td><td class="num">¥' + money(rec.ok * rec.rate) + '</td></tr>';
-    }).join('') + '</tbody></table></div>';
-  var now = new Date();
-  $('detailMonth').value = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
-  $('detailSummary').innerHTML = '';
-  $('detailCard').classList.remove('hidden');
-  $('detailCard').scrollIntoView();
-}
-
-function renderModules(mods) {
-  var cur = (mods && mods.length) ? mods : ['piecework'];
-  $('detailModules').innerHTML = MODULES.map(function (m) {
-    return '<label><input type="checkbox" value="' + m.key + '"' + (cur.indexOf(m.key) >= 0 ? ' checked' : '') + '> ' + esc(m.name) + '</label>';
-  }).join('');
-  $('modulesMsg').textContent = '';
-}
-
-async function saveModules() {
-  if (!currentDetail) return;
-  var checked = Array.prototype.slice.call(document.querySelectorAll('#detailModules input:checked')).map(function (el) { return el.value; });
-  var msg = $('modulesMsg');
-  if (checked.length === 0) {
-    msg.className = 'msg err';
-    msg.textContent = '至少保留一个模块。';
-    return;
-  }
-  msg.className = 'msg';
-  msg.textContent = '正在保存…';
-  try {
-    var tid = currentDetail.tenant.tenantId || currentDetail.tenant.phone;
-    var r = await callAdmin({ action: 'setModules', tenantId: tid, modules: checked });
-    if (r.code === 'OK' && Array.isArray(r.modules)) {
-      msg.className = 'msg ok';
-      msg.textContent = '已保存：该租户小程序里只显示 ' + moduleNames(r.modules) + '。';
-      currentDetail.tenant.modules = r.modules;
-      await loadTenants();
-    } else if (r.code === 'OK') {
-      // 旧版云函数会把这次调用当成“查详情”返回：说明 setModules 还没部署
-      msg.className = 'msg err';
-      msg.textContent = '没保存上：云函数 adminStats 还是旧版。请先在微信开发者工具里重新部署 adminStats，再点一次保存。';
-    } else {
-      msg.className = 'msg err';
-      msg.textContent = '保存失败：' + (r.message || r.code || '未知错误');
-    }
-  } catch (e) {
-    msg.className = 'msg err';
-    msg.textContent = '保存失败：' + (e.message || e);
-  }
-}
-
-function calcDetailMonth() {
-  if (!currentDetail) return;
-  var month = $('detailMonth').value;
-  if (!month) { $('detailSummary').innerHTML = '<div class="muted">先选月份。</div>'; return; }
-  var out = calcMonth(currentDetail.workers || [], currentDetail.records || [], month);
-  var rows = Object.keys(out).map(function (name) {
-    var o = out[name];
-    return '<tr><td>' + esc(name) + '</td><td class="num">' + o.done + '/' + o.ok + '/' + o.bad + '</td>' +
-      '<td class="num">¥' + money(o.piece) + '</td><td class="num">¥' + money(o.base) + '</td>' +
-      '<td class="num"><b>¥' + money(o.piece + o.base) + '</b></td></tr>';
-  }).join('');
-  $('detailSummary').innerHTML = '<div class="table-wrap"><table><thead><tr><th>工人</th><th class="num">完成/合格/不合格</th><th class="num">计件</th><th class="num">底薪</th><th class="num">应发</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
-    '<div class="muted">注意：详情里只有最近 20 条记录，跨月或记录多时这里的月表可能不全；完整数据用“导出该租户数据”下到本地再算。</div>';
-}
-
-function exportDetail() {
-  if (!currentDetail) return;
-  var data = {
-    rates: {},
-    workers: (currentDetail.workers || []).map(function (w) { return { name: w.name, base: w.base }; }),
-    records: (currentDetail.records || []).map(function (r, i) {
-      return { id: i + 1, date: r.date, worker: r.worker, style: r.style, done: r.done, ok: r.ok, rate: r.rate, note: r.note || '' };
-    }),
-    nextId: (currentDetail.records || []).length + 1
-  };
-  (currentDetail.styles || []).forEach(function (s) { data.rates[s.name] = s.price; });
-  var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-  var a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = '记件工资数据.json';
-  a.click();
-  URL.revokeObjectURL(a.href);
-}
-
-$('connectBtn').addEventListener('click', connect);
-$('refreshBtn').addEventListener('click', loadTenants);
-$('calcBtn').addEventListener('click', calcDetailMonth);
-$('exportBtn').addEventListener('click', exportDetail);
-$('saveModulesBtn').addEventListener('click', saveModules);
-$('tenantRows').addEventListener('click', async function (e) {
-  var btn = e.target.closest('button[data-act]');
-  if (!btn) return;
-  var act = btn.getAttribute('data-act');
-  var id = btn.getAttribute('data-id');
-  if (act === 'detail') { showDetail(id); return; }
-  var label = act === 'active' ? '开通' : act === 'suspended' ? '停用' : '恢复试用';
-  if (!confirm('确认把 ' + id + ' 改成“' + label + '”吗？改完立即生效。')) return;
-  var r = await callAdmin({ action: 'setStatus', tenantId: id, status: act });
-  if (r.code === 'OK') {
-    await loadTenants();
-    if (currentDetail && (currentDetail.tenant.phone === id || currentDetail.tenant.tenantId === id)) showDetail(id);
-  } else {
-    alert('操作失败：' + (r.message || r.code || '未知错误'));
-  }
-});
-
-loadCfg();
 </script>
 </body>
 </html>
