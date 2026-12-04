@@ -99,7 +99,7 @@
   <div id="detailSummary"></div>
 </div>
 
-<script src="https://static.cloudbase.net/cloudbase-jssdk/latest/cloudbase.full.js"></script>
+<script src="https://static.cloudbase.net/cloudbase-js-sdk/3.11.2/cloudbase.full.js"></script>
 <script>
 // ================= 算账逻辑（与 miniprogram/utils/wage.js 逐字一致）=================
 // 改算账逻辑只改 wage.js，改完同步复制到这里。规则：
@@ -197,10 +197,15 @@ function loadCfg() {
   cfg.envId = localStorage.getItem('jjg_admin_envId') || '';
   cfg.accessKey = localStorage.getItem('jjg_admin_accessKey') || '';
   cfg.adminKey = localStorage.getItem('jjg_admin_key') || '';
-  // 旧环境已废弃：浏览器里若存的不是当前 cloud1 环境，丢掉，改用页面默认值
-  // （Publishable Key 是 JWT，签发信息里带有它所属的环境 ID，借此识别）
-  if (cfg.envId && cfg.envId !== 'cloud1-d4gzjyeo83019bad3') { cfg.envId = ''; try { localStorage.removeItem('jjg_admin_envId'); } catch (e) {} }
-  if (cfg.accessKey && cfg.accessKey.indexOf('cloud1-d4gzjyeo83019bad3') < 0) { cfg.accessKey = ''; try { localStorage.removeItem('jjg_admin_accessKey'); } catch (e) {} }
+  // 只有切换环境才清理旧访问密钥；JWT 的环境信息经过编码，不能直接搜明文。
+  if (cfg.envId && cfg.envId !== 'cloud1-d4gzjyeo83019bad3') {
+    cfg.envId = '';
+    cfg.accessKey = '';
+    try {
+      localStorage.removeItem('jjg_admin_envId');
+      localStorage.removeItem('jjg_admin_accessKey');
+    } catch (e) {}
+  }
   // 没存过时用页面上填好的默认值（环境 ID 默认 cloud1）
   if (!cfg.envId) cfg.envId = $('envId').value || '';
   if (!cfg.accessKey) cfg.accessKey = $('accessKey').value || '';
@@ -234,9 +239,16 @@ async function connect() {
   msg.className = 'msg';
   msg.textContent = '正在连接…';
   try {
+    if (!window.cloudbase || typeof window.cloudbase.init !== 'function') {
+      throw new Error('云开发组件加载失败，请刷新页面后重试。');
+    }
     app = cloudbase.init({ env: cfg.envId, accessKey: cfg.accessKey });
     try { await app.auth().signInAnonymously(); } catch (e) { /* 未开匿名登录也能调云函数，继续 */ }
-    await loadTenants();
+    if (await loadTenants() === false) {
+      app = null;
+      $('refreshBtn').disabled = true;
+      return;
+    }
     $('refreshBtn').disabled = false;
     msg.className = 'msg ok';
     msg.textContent = '已连接。';
@@ -252,17 +264,17 @@ async function loadTenants() {
   if (r.code === 'NOT_CONFIGURED') {
     $('connMsg').className = 'msg err';
     $('connMsg').textContent = '云函数 adminStats 还没设 ADMIN_KEY 环境变量：控制台 → 云函数 → adminStats → 环境变量里新增，设好后重新部署一次该云函数。';
-    return;
+    return false;
   }
   if (r.code === 'AUTH_FAILED') {
     $('connMsg').className = 'msg err';
     $('connMsg').textContent = '管理口令不对：检查上面填的口令是否与云函数环境变量 ADMIN_KEY 一致。';
-    return;
+    return false;
   }
   if (r.code !== 'OK') {
     $('connMsg').className = 'msg err';
     $('connMsg').textContent = '读取失败：' + (r.message || r.code || '未知错误');
-    return;
+    return false;
   }
   $('totalCount').textContent = r.total;
   var rows = (r.tenants || []).map(function (t) {
@@ -279,6 +291,7 @@ async function loadTenants() {
   }).join('');
   $('tenantRows').innerHTML = rows || '<tr><td colspan="11" class="muted">还没有租户：等商家用手机号登录小程序后，这里会出现。</td></tr>';
   $('listCard').classList.remove('hidden');
+  return true;
 }
 
 async function showDetail(tenantId) {
