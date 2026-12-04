@@ -286,7 +286,7 @@ async function loadTenants() {
   }
   $('totalCount').textContent = r.total;
   var rows = (r.tenants || []).map(function (t) {
-    var contact = t.contact ? [t.contact.phone || '', t.contact.wechat || ''].filter(Boolean).join(' / ') : '—';
+    var contact = t.contact ? [t.contact.phone || '', t.contact.email || '', t.contact.wechat ? '旧微信号：' + t.contact.wechat : ''].filter(Boolean).join(' / ') : '—';
     var lic = t.hasLicense ? '有 ✓' : '无';
     var name = (t.profile && t.profile.displayName) || t.companyName || (t.phone ? '手机号用户' : '待完善资料');
     var avatar = t.profile && avatars[t.profile.avatarFileID];
@@ -322,7 +322,7 @@ async function showDetail(tenantId) {
     '<div>公司：' + esc(t.companyName || '未填') + '</div>' +
     '<div>注册时间：' + fmtTime(t.createdAt) + '　最近活跃：' + fmtTime(t.lastActiveAt) +
     (t.activatedAt ? '　开通时间：' + fmtTime(t.activatedAt) : '') + '</div>' +
-    '<div>联系方式：' + esc(t.contact ? [t.contact.phone || '', t.contact.wechat || ''].filter(Boolean).join(' / ') || '未留' : '未留') + '</div>';
+    '<div>联系方式：' + esc(t.contact ? [t.contact.phone || '', t.contact.email || '', t.contact.wechat ? '旧微信号：' + t.contact.wechat : ''].filter(Boolean).join(' / ') || '未留' : '未留') + '</div>';
   renderModules(t.modules);
   var lic = t.license && t.license.fileID;
   if (lic) {
