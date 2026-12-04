@@ -70,7 +70,7 @@
   <div class="table-wrap wide">
   <table>
     <thead><tr>
-      <th>手机号（账号）</th><th>公司</th><th>状态</th><th>模块</th><th>执照</th>
+      <th>用户 / 手机号</th><th>公司</th><th>状态</th><th>模块</th><th>执照</th>
       <th class="num">款式</th><th class="num">工人</th><th class="num">记录</th>
       <th>最近活跃</th><th>联系方式</th><th>操作</th>
     </tr></thead>
@@ -276,20 +276,31 @@ async function loadTenants() {
     $('connMsg').textContent = '读取失败：' + (r.message || r.code || '未知错误');
     return false;
   }
+  var avatars = {};
+  var fileIDs = (r.tenants || []).map(function (t) { return t.profile && t.profile.avatarFileID; }).filter(Boolean);
+  if (fileIDs.length) {
+    try {
+      var files = await app.getTempFileURL({ fileList: fileIDs });
+      (files.fileList || []).forEach(function (f) { if (/^https?:\/\//.test(f.tempFileURL || '')) avatars[f.fileID] = f.tempFileURL; });
+    } catch (e) { /* 头像暂时读不到不阻挡列表 */ }
+  }
   $('totalCount').textContent = r.total;
   var rows = (r.tenants || []).map(function (t) {
     var contact = t.contact ? [t.contact.phone || '', t.contact.wechat || ''].filter(Boolean).join(' / ') : '—';
     var lic = t.hasLicense ? '有 ✓' : '无';
+    var name = (t.profile && t.profile.displayName) || t.companyName || (t.phone ? '手机号用户' : '待完善资料');
+    var avatar = t.profile && avatars[t.profile.avatarFileID];
+    var identity = '<div style="display:flex;align-items:center;gap:10px">' + (avatar ? '<img src="' + esc(avatar) + '" alt="用户头像" style="width:36px;height:36px;border-radius:50%;object-fit:cover">' : '') + '<div><strong>' + esc(name) + '</strong><div class="muted">' + esc(t.phone || '未提供手机号') + '</div><div class="muted">' + (t.loginMethod === 'wechat' ? '微信登录' : '手机号登录') + '</div></div></div>';
     var btns = '<button class="small" data-act="detail" data-id="' + esc(t.tenantId) + '">详情</button> ';
     if (t.status !== 'active') btns += '<button class="small primary" data-act="active" data-id="' + esc(t.tenantId) + '">开通</button> ';
     if (t.status !== 'suspended') btns += '<button class="small danger" data-act="suspended" data-id="' + esc(t.tenantId) + '">停用</button> ';
     if (t.status !== 'trial') btns += '<button class="small" data-act="trial" data-id="' + esc(t.tenantId) + '">恢复试用</button>';
-    return '<tr><td>' + esc(t.phone || t.tenantId) + '</td><td>' + esc(t.companyName || '—') + '</td>' +
+    return '<tr><td>' + identity + '</td><td>' + esc(t.companyName || '—') + '</td>' +
       '<td>' + statusBadge(t.status) + '</td><td>' + esc(moduleNames(t.modules)) + '</td><td>' + lic + '</td>' +
       '<td class="num">' + t.styleCount + '</td><td class="num">' + t.workerCount + '</td><td class="num">' + t.recordCount + '</td>' +
       '<td>' + fmtTime(t.lastActiveAt) + '</td><td>' + esc(contact) + '</td><td>' + btns + '</td></tr>';
   }).join('');
-  $('tenantRows').innerHTML = rows || '<tr><td colspan="11" class="muted">还没有租户：等商家用手机号登录小程序后，这里会出现。</td></tr>';
+  $('tenantRows').innerHTML = rows || '<tr><td colspan="11" class="muted">还没有租户：等商家登录小程序后，这里会出现。</td></tr>';
   $('listCard').classList.remove('hidden');
   return true;
 }
@@ -302,9 +313,12 @@ async function showDetail(tenantId) {
   }
   currentDetail = r;
   var t = r.tenant;
-  $('detailPhone').textContent = t.phone || t.tenantId;
+  $('detailPhone').textContent = (t.profile && t.profile.displayName) || t.companyName || t.phone || '待完善资料';
   $('detailStatus').innerHTML = statusBadge(t.status || 'trial');
   $('detailInfo').innerHTML =
+    '<div>姓名 / 昵称：' + esc((t.profile && t.profile.displayName) || '未填') + '</div>' +
+    '<div>账号编号：' + esc(t.tenantId || t._id) + '</div>' +
+    '<div>登录方式：' + (t.lastLoginMethod === 'wechat' ? '微信登录' : '手机号登录') + '　最近登录：' + fmtTime(t.lastLoginAt) + '</div>' +
     '<div>公司：' + esc(t.companyName || '未填') + '</div>' +
     '<div>注册时间：' + fmtTime(t.createdAt) + '　最近活跃：' + fmtTime(t.lastActiveAt) +
     (t.activatedAt ? '　开通时间：' + fmtTime(t.activatedAt) : '') + '</div>' +
