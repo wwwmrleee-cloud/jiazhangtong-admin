@@ -228,6 +228,17 @@ async function callAdmin(data) {
   return res.result || {};
 }
 
+function connectionError(error) {
+  var raw = String(error && (error.message || error.code) || error);
+  if (/Failed to fetch|Load failed|NetworkError|NETWORK_ERROR/i.test(raw)) {
+    return '连接被网络或跨域配置阻挡：请在云开发控制台 → HTTP 访问 → 跨域设置中允许当前后台域名 ' + location.hostname + '。若已配置，请检查网络或代理；当前尚未验证管理口令。';
+  }
+  if (/EXCEED_AUTHORITY|PERMISSION_DENIED|Permission denied|exceeds granted authority/i.test(raw)) {
+    return '云端权限规则拒绝访问：adminStats 尚未允许网页使用的 Publishable Key 角色调用。请检查该函数安全规则；管理口令仍由函数内部校验，不要修改数据库权限。';
+  }
+  return '连接失败：' + raw;
+}
+
 async function connect() {
   saveCfg();
   var msg = $('connMsg');
@@ -242,8 +253,8 @@ async function connect() {
     if (!window.cloudbase || typeof window.cloudbase.init !== 'function') {
       throw new Error('云开发组件加载失败，请刷新页面后重试。');
     }
-    app = cloudbase.init({ env: cfg.envId, accessKey: cfg.accessKey });
-    try { await app.auth().signInAnonymously(); } catch (e) { /* 未开匿名登录也能调云函数，继续 */ }
+    // Publishable Key 本身代表匿名角色，不创建额外匿名用户。
+    app = cloudbase.init({ env: cfg.envId, region: 'ap-shanghai', accessKey: cfg.accessKey });
     if (await loadTenants() === false) {
       app = null;
       $('refreshBtn').disabled = true;
@@ -255,7 +266,7 @@ async function connect() {
   } catch (e) {
     app = null;
     msg.className = 'msg err';
-    msg.textContent = '连接失败：' + (e.message || e);
+    msg.textContent = connectionError(e);
   }
 }
 
