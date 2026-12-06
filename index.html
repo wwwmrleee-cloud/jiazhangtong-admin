@@ -31,7 +31,7 @@
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9h.01"/></symbol>
 </defs></svg>
 <section id="loginScreen" class="login-screen">
-  <aside class="login-art"><div class="brand"><span class="logo-mark">甲</span><div><div class="brand-name">甲账通</div><small>OPERATIONS CONSOLE</small></div></div><div class="login-art-copy"><span>为每一家穿戴甲企业，连接经营。</span><h1>业务各有分工，<br>经营尽在掌握。</h1><p>从记件工资到订单、生产与库存，<br>在一个管理中心，为每位客户配置合适的业务能力。</p></div><div class="art-modules"><div class="art-module"><svg class="icon"><use href="#i-users"/></svg>客户管理</div><div class="art-module"><svg class="icon"><use href="#i-grid"/></svg>模块配置</div><div class="art-module"><svg class="icon"><use href="#i-shield"/></svg>权限控制</div></div><div class="art-footer">甲账通 · 穿戴甲行业移动 ERP</div></aside>
+  <aside class="login-art"><div class="brand"><span class="logo-mark">甲</span><div><div class="brand-name">甲账通</div><small>OPERATIONS CONSOLE</small></div></div><div class="login-art-copy"><span>为每一家穿戴甲企业，连接经营。</span><h1>业务各有分工，<br>经营尽在掌握。</h1><p>从计件工资到订单、生产与库存，<br>在一个管理中心，为每位客户配置合适的业务能力。</p></div><div class="art-modules"><div class="art-module"><svg class="icon"><use href="#i-users"/></svg>客户管理</div><div class="art-module"><svg class="icon"><use href="#i-grid"/></svg>模块配置</div><div class="art-module"><svg class="icon"><use href="#i-shield"/></svg>权限控制</div></div><div class="art-footer">甲账通 · 穿戴甲行业移动 ERP</div></aside>
   <div class="login-form-side"><form id="loginForm" class="login-form"><div class="eyebrow">运营管理中心</div><h2>欢迎回来</h2><p class="login-caption">登录管理控制台，开始今天的运营工作。</p><div class="login-field"><label for="adminKey">管理口令</label><div class="password-wrap"><input id="adminKey" type="password" autocomplete="current-password" placeholder="输入你的管理口令" required><button type="button" id="togglePassword" class="ghost" aria-label="显示管理口令"><svg class="icon"><use href="#i-eye"/></svg></button></div></div><div class="msg" id="connMsg" role="status" aria-live="polite"></div><button id="connectBtn" class="primary login-submit" type="submit">登录管理后台</button><details class="config-details" id="connectionConfig"><summary>云环境连接配置</summary><p class="field-hint">首次使用填写一次，后续会保留在当前浏览器。</p><div class="login-field"><label for="envId">环境 ID</label><input id="envId" value="cloud1-d4gzjyeo83019bad3" spellcheck="false" required></div><div class="login-field"><label for="accessKey">客户端 Publishable Key</label><input id="accessKey" type="password" autocomplete="off" placeholder="填入当前环境的客户端密钥" spellcheck="false" required><p class="field-hint">从云控制台 API Key 配置中读取。请勿填写服务端 API Key。</p></div></details><p class="login-foot"><svg class="icon"><use href="#i-shield"/></svg>仅供平台运营人员使用，请妥善保管管理口令。</p></form></div>
 </section>
 <div id="appShell" class="app-shell hidden">
@@ -43,7 +43,7 @@
   <section id="view-settings" class="hidden"><div class="settings-grid"><div class="panel"><div class="panel-head"><div><h2>云环境连接</h2><p>当前控制台使用的真实云端环境</p></div><span class="badge active">已连接</span></div><div class="panel-body"><dl class="info-grid"><div class="info-item wide"><dt>环境 ID</dt><dd id="settingsEnv"></dd></div><div class="info-item"><dt>地域</dt><dd>上海</dd></div><div class="info-item"><dt>身份验证</dt><dd>管理口令</dd></div><div class="info-item wide"><dt>当前入口</dt><dd id="settingsHost"></dd></div><div class="info-item wide"><dt>数据来源</dt><dd>云数据库 · adminStats</dd></div></dl><button id="reconfigureBtn" class="with-icon" style="margin-top:24px"><svg class="icon"><use href="#i-settings"/></svg>重新配置连接</button></div></div><div class="panel"><div class="panel-head"><h2>使用与安全</h2></div><div class="panel-body"><ul class="settings-list"><li><strong>模块权限即时校验</strong>授权以云端为准，小程序回到前台时同步最新权限。</li><li><strong>客户数据按租户隔离</strong>平台操作需要管理口令，企业账号只能访问自己的数据。</li><li><strong>当前浏览器保存连接配置</strong>请在可信设备使用。退出登录后需重新输入管理口令。</li><li><strong>未完成模块不展示业务入口</strong>授权目录展示建设进度，待开发模块不等于已可使用。</li></ul></div></div></div></section>
   </div></main>
 </div>
-<div id="drawerBackdrop" class="drawer-backdrop hidden"></div><aside class="drawer hidden" id="detailCard" role="dialog" aria-modal="true" aria-label="租户详情" tabindex="-1"><div class="drawer-heading"><div class="drawer-top"><div><div class="drawer-kicker">TENANT / 租户详情</div><div class="drawer-title-line"><h2 id="detailPhone"></h2><span id="detailStatus" class="drawer-status"></span></div></div><button id="closeDetail" class="close-button" aria-label="关闭租户详情"><svg class="icon"><use href="#i-close"/></svg></button></div><div class="drawer-actions" id="detailActions"></div><div class="detail-tabs" role="group" aria-label="租户详情分类"><button data-detail-tab="profile" class="selected">基本资料</button><button data-detail-tab="business">业务数据</button><button data-detail-tab="permissions">模块权限</button></div></div><div class="drawer-content"><div id="detail-profile"><div class="panel"><div class="panel-head"><h3>账号与门店</h3></div><div class="panel-body" id="detailInfo"></div></div><div class="panel"><div class="panel-head"><h3>营业执照</h3></div><div class="panel-body" id="licenseBox"></div></div></div><div id="detail-business" class="hidden"><div id="detailPeople" class="detail-people"></div><div class="panel"><div class="panel-head"><div><h3>产量记录样本</h3><p>当前接口抽取最多 20 条，不保证是最新记录，非全部业务数据。</p></div></div><div id="detailRecords" class="table-scroll"></div></div><div class="panel"><div class="panel-head"><h3>样本记录工资试算</h3></div><div class="panel-body"><div class="calc-toolbar"><input id="detailMonth" type="month" aria-label="试算月份"><button id="calcBtn" class="primary">试算</button></div><p class="drawer-footnote">仅根据当前详情的最多 20 条记录试算。正式完整月工资请使用小程序工资模块。</p><div id="detailSummary"></div></div></div><button id="exportBtn" class="ghost small">下载当前详情快照（JSON，最多 20 条）</button></div><div id="detail-permissions" class="hidden"><div class="panel"><div class="panel-head"><div><h3>业务模块授权</h3><p>勾选后保存，小程序只显示已授权且已发布的模块。</p></div></div><div class="panel-body"><div id="detailModules"></div><div class="module-save-bar"><button id="saveModulesBtn" class="primary">保存权限</button><div id="modulesMsg" class="msg" role="status"></div></div></div></div><p class="drawer-footnote">可以撤销所有业务模块；历史数据保留。未发布模块仅展示建设状态，不会在小程序中提供入口。</p></div></div></aside>
+<div id="drawerBackdrop" class="drawer-backdrop hidden"></div><aside class="drawer hidden" id="detailCard" role="dialog" aria-modal="true" aria-label="租户详情" tabindex="-1"><div class="drawer-heading"><div class="drawer-top"><div><div class="drawer-kicker">TENANT / 租户详情</div><div class="drawer-title-line"><h2 id="detailPhone"></h2><span id="detailStatus" class="drawer-status"></span></div></div><button id="closeDetail" class="close-button" aria-label="关闭租户详情"><svg class="icon"><use href="#i-close"/></svg></button></div><div class="drawer-actions" id="detailActions"></div><div class="detail-tabs" role="group" aria-label="租户详情分类"><button data-detail-tab="profile" class="selected">基本资料</button><button data-detail-tab="business">业务数据</button><button data-detail-tab="permissions">模块权限</button></div></div><div class="drawer-content"><div id="detail-profile"><div class="panel"><div class="panel-head"><h3>账号与门店</h3></div><div class="panel-body" id="detailInfo"></div></div><div class="panel"><div class="panel-head"><h3>营业执照</h3></div><div class="panel-body" id="licenseBox"></div></div></div><div id="detail-business" class="hidden"><div id="detailPeople" class="detail-people"></div><div class="panel"><div class="panel-head"><div><h3>产量记录样本</h3><p>当前接口抽取最多 20 条，不保证是最新记录，非全部业务数据。</p></div></div><div id="detailRecords" class="table-scroll"></div></div><div class="panel"><div class="panel-head"><h3>样本记录工资试算</h3></div><div class="panel-body"><div class="calc-toolbar"><input id="detailMonth" type="month" aria-label="试算月份"><button id="calcBtn" class="primary">试算</button></div><p class="drawer-footnote">仅根据当前详情的最多 20 条记录试算。正式完整月工资请使用小程序的“计件工资”。</p><div id="detailSummary"></div></div></div><button id="exportBtn" class="ghost small">下载当前详情快照（JSON，最多 20 条）</button></div><div id="detail-permissions" class="hidden"><div class="panel"><div class="panel-head"><div><h3>业务模块授权</h3><p>勾选后保存，小程序只显示已授权且已发布的模块。</p></div></div><div class="panel-body"><div id="detailModules"></div><div class="module-save-bar"><button id="saveModulesBtn" class="primary">保存权限</button><div id="modulesMsg" class="msg" role="status"></div></div></div></div><p class="drawer-footnote">可以撤销所有业务模块；历史数据保留。未发布模块仅展示建设状态，不会在小程序中提供入口。</p></div></div></aside>
 <dialog id="confirmDialog" class="confirm-dialog"><h2 id="confirmTitle"></h2><p id="confirmText"></p><div class="dialog-actions"><button id="confirmCancel">取消</button><button id="confirmAccept" class="primary">确认操作</button></div></dialog><div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 <script src="https://static.cloudbase.net/cloudbase-js-sdk/3.11.2/cloudbase.full.js"></script>
 <script>
@@ -59,13 +59,13 @@ function monthOf(dateStr) {
 // month: 'YYYY-MM'
 // 返回：{ 工人名: { name, base, done, ok, bad, piece, byStyle: { 款式: { ok, rate, amt } } } }
 function calcMonth(workers, records, month) {
-  var out = {};
+  var out = Object.create(null);
   (workers || []).forEach(function (w) {
-    out[w.name] = { name: w.name, base: w.base, done: 0, ok: 0, bad: 0, piece: 0, byStyle: {} };
+    out[w.name] = { name: w.name, base: w.base, done: 0, ok: 0, bad: 0, piece: 0, byStyle: Object.create(null), byRate: Object.create(null) };
   });
   (records || []).forEach(function (r) {
     if (monthOf(r.date) !== month) return;
-    if (!out[r.worker]) out[r.worker] = { name: r.worker, base: 0, done: 0, ok: 0, bad: 0, piece: 0, byStyle: {} };
+    if (!out[r.worker]) out[r.worker] = { name: r.worker, base: 0, done: 0, ok: 0, bad: 0, piece: 0, byStyle: Object.create(null), byRate: Object.create(null) };
     var o = out[r.worker];
     o.done += r.done;
     o.ok += r.ok;
@@ -75,6 +75,10 @@ function calcMonth(workers, records, month) {
     if (!o.byStyle[r.style]) o.byStyle[r.style] = { ok: 0, rate: r.rate, amt: 0 };
     o.byStyle[r.style].ok += r.ok;
     o.byStyle[r.style].amt += amt;
+    var key = JSON.stringify([r.style, Number(r.rate)]);
+    if (!o.byRate[key]) o.byRate[key] = { style: r.style, rate: r.rate, ok: 0, amt: 0 };
+    o.byRate[key].ok += r.ok;
+    o.byRate[key].amt += amt;
   });
   return out;
 }
@@ -84,9 +88,9 @@ function buildSlipText(name, month, o) {
   var lines = [];
   lines.push(name + '　' + month + '　工资条');
   lines.push('------------------------------');
-  Object.keys(o.byStyle).forEach(function (style) {
-    var s = o.byStyle[style];
-    lines.push(style + '：' + s.ok + '副 × ' + money(s.rate) + '元 = ' + money(s.amt) + '元');
+  Object.keys(o.byRate).forEach(function (key) {
+    var s = o.byRate[key];
+    lines.push(s.style + '：' + s.ok + '副 × ' + money(s.rate) + '元 = ' + money(s.amt) + '元');
   });
   if (Object.keys(o.byStyle).length === 0) lines.push('本月无产量记录');
   lines.push('------------------------------');
@@ -98,7 +102,7 @@ function buildSlipText(name, month, o) {
 }
 var app=null,cfg={envId:'',accessKey:'',adminKey:''},currentDetail=null;
 var state={view:'overview',tenants:[],avatars:{},status:'all',query:'',page:1,module:'all',busy:false,detailToken:0};
-var MODULES=[{"key":"orders","name":"订单管理","icon":"orders","ready":true,"description":"客户与商品档案、多款订单、交期、确认与取消。"},{"key":"procurement","name":"采购管理","icon":"box","ready":false,"description":"供应商、采购订单、分批收货与采购结算；开发及验收中。","phase":"联调中"},{"key":"production","name":"生产管理","icon":"work","ready":false,"description":"生产任务、工序进度、报工与质检。","phase":"联调中"},{"key":"piecework","name":"记件工资","icon":"chart","ready":true,"description":"产量登记、工价管理、月工资与工资条。"},{"key":"inventory","name":"库存管理","icon":"box","ready":false,"description":"成品与材料、出入库、盘点及库存预警。","phase":"联调中"},{"key":"shipping","name":"发货管理","icon":"truck","ready":false,"description":"分批发货、物流单据与订单联动。","phase":"联调中"},{"key":"finance","name":"财务资金","icon":"chart","ready":false,"description":"应收应付、预收预付、账户与收付款核销；开发及验收中。","phase":"联调中"},{"key":"costing","name":"成本核算","icon":"chart","ready":false,"description":"材料、人工、外协、在制与成品成本；规划中。","phase":"规划中"},{"key":"analytics","name":"经营报表","icon":"chart","ready":false,"description":"月年经营利润、资金、往来与库存占款；规划中。","phase":"规划中"}];
+var MODULES=[{"key":"orders","name":"订单管理","icon":"orders","ready":true,"description":"客户与商品档案、多款订单、交期、确认与取消。"},{"key":"procurement","name":"采购管理","icon":"box","ready":false,"description":"供应商、采购订单、分批收货与采购结算；开发及验收中。","phase":"联调中"},{"key":"production","name":"生产管理","icon":"work","ready":false,"description":"生产任务、工序进度、报工与质检。","phase":"联调中"},{"key":"piecework","name":"计件工资","icon":"chart","ready":true,"description":"产量登记、工价管理、月工资与工资条。"},{"key":"inventory","name":"库存管理","icon":"box","ready":false,"description":"成品与材料、出入库、盘点及库存预警。","phase":"联调中"},{"key":"shipping","name":"发货管理","icon":"truck","ready":false,"description":"分批发货、物流单据与订单联动。","phase":"联调中"},{"key":"finance","name":"财务资金","icon":"chart","ready":false,"description":"应收应付、预收预付、账户与收付款核销；开发及验收中。","phase":"联调中"},{"key":"costing","name":"成本核算","icon":"chart","ready":false,"description":"材料、人工、外协、在制与成品成本；规划中。","phase":"规划中"},{"key":"analytics","name":"经营报表","icon":"chart","ready":false,"description":"月年经营利润、资金、往来与库存占款；规划中。","phase":"规划中"}];
 var VIEWS={overview:['运营总览','了解客户的使用情况，安排下一步运营工作。'],tenants:['租户管理','查看客户档案、业务用量与账号状态。'],modules:['功能权限','按企业需要组合模块，统一管理业务授权。'],settings:['连接设置','管理当前控制台的云环境连接。']};
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
