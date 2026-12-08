@@ -42,7 +42,7 @@ button.stat-card{text-align:left;cursor:pointer;font:inherit}.history-entry{padd
   <aside class="sidebar" id="sidebar"><div class="brand"><span class="logo-mark">甲</span><div><div class="brand-name">甲账通</div><small>运营管理中心</small></div></div><div class="nav-label">工作空间</div><nav aria-label="主菜单"><button class="nav-button active" data-view="overview"><svg class="icon"><use href="#i-grid"/></svg>运营总览</button><button class="nav-button" data-view="tenants"><svg class="icon"><use href="#i-users"/></svg>租户管理</button><button class="nav-button" data-view="modules"><svg class="icon"><use href="#i-shield"/></svg>功能权限</button><button class="nav-button" data-view="settings"><svg class="icon"><use href="#i-settings"/></svg>连接设置</button></nav><div class="nav-spacer"></div><div class="sidebar-note"><strong>穿戴甲行业移动 ERP</strong>按需组合模块，让不同业务<br>拥有自己的工作空间。</div><div class="sidebar-footer"><span class="admin-avatar">管</span><div><strong style="font-size:12px;font-weight:500">平台管理员</strong><div class="muted" style="font-size:10px">管理口令验证</div></div><button class="ghost" id="logoutBtn" aria-label="退出登录" title="退出登录"><svg class="icon"><use href="#i-out"/></svg></button></div></aside>
   <main class="main"><header class="topbar"><div class="breadcrumb"><button id="menuBtn" class="mobile-menu" aria-label="打开菜单"><svg class="icon"><use href="#i-menu"/></svg></button><span>管理控制台 /</span><strong id="breadcrumbTitle">运营总览</strong></div><div class="topbar-right"><time id="todayLabel"></time><span class="connection-pill"><i class="status-dot"></i><span id="connectionLabel">云端已连接</span></span></div></header><div class="page-area"><div class="page-heading"><div><h1 id="pageTitle">运营总览</h1><p id="pageCaption">了解客户的使用情况，安排下一步运营工作。</p></div><div class="heading-actions"><span class="sync-label" id="syncLabel">尚未同步</span><button id="refreshBtn" class="with-icon" disabled><svg class="icon"><use href="#i-refresh"/></svg>刷新数据</button></div></div>
   <section id="view-overview"><div class="stats-grid" id="overviewStats"></div><div class="overview-grid"><div class="panel"><div class="panel-head"><div><h2>租户使用状态</h2><p>当前已加载租户的开通情况</p></div><svg class="icon" style="color:#7d8b70"><use href="#i-chart"/></svg></div><div class="panel-body" id="statusChart"></div></div><div class="panel"><div class="panel-head"><div><h2>业务数据概况</h2><p>各租户已记录的数据总量</p></div></div><div class="panel-body" id="usageChart"></div></div></div><div class="panel"><div class="panel-head"><div><h2>最近活跃租户</h2><p>优先查看正在使用系统的客户</p></div><button class="text-link with-icon" data-view="tenants">查看全部<svg class="icon"><use href="#i-arrow"/></svg></button></div><div class="table-scroll"><table class="tenant-table"><thead><tr><th>租户</th><th>状态</th><th>业务用量</th><th>最近活跃</th><th>操作</th></tr></thead><tbody id="recentRows"></tbody></table></div></div><p class="caption" id="listScope"></p></section>
-  <section id="view-tenants" class="hidden"><div class="panel" id="listCard"><div class="filters"><div class="segments" role="group" aria-label="按租户状态筛选"><button class="selected" data-status="all">全部 <span id="totalCount">0</span></button><button data-status="active">已开通</button><button data-status="trial">试用中</button><button data-status="suspended">已停用</button></div><select id="tenantModule" aria-label="租户业务模块"></select><select id="tenantActivity" aria-label="租户活跃时间"><option value="all">全部活跃时间</option><option value="week">近 7 日活跃</option></select><div class="search-field"><svg class="icon"><use href="#i-search"/></svg><input id="tenantSearch" aria-label="搜索租户" placeholder="搜索姓名、门店、手机号或邮箱"></div></div><div class="table-scroll"><table class="tenant-table"><thead><tr><th>租户 / 门店</th><th>使用状态</th><th>已授权模块</th><th>业务用量</th><th>最近活跃</th><th>操作</th></tr></thead><tbody id="tenantRows"></tbody></table></div><div class="table-footer"><span id="filterCount">共 0 个租户</span><div class="pagination"><button id="prevPage" aria-label="上一页">上一页</button><span id="pageIndicator">1 / 1</span><button id="nextPage" aria-label="下一页">下一页</button></div></div></div></section>
+  <section id="view-tenants" class="hidden"><div class="panel" id="listCard"><div class="filters"><div class="segments" role="group" aria-label="按租户状态筛选"><button class="selected" data-status="all">全部 <span id="totalCount">0</span></button><button data-status="active">已开通</button><button data-status="trial">试用中</button><button data-status="suspended">已停用</button></div><select id="tenantModule" aria-label="租户业务模块"></select><select id="tenantActivity" aria-label="租户活跃时间"><option value="all">全部活跃时间</option><option value="week">近 7 日活跃</option><option value="inactive">7 天以上未活跃</option><option value="unknown">无活跃时间记录</option></select><select id="tenantContact" aria-label="联系方式筛选"><option value="all">全部联系方式</option><option value="missing">缺少联系方式</option><option value="present">已有联系方式</option></select><div class="search-field"><svg class="icon"><use href="#i-search"/></svg><input id="tenantSearch" aria-label="搜索租户" placeholder="搜索姓名、门店、手机号或邮箱"></div></div><div class="table-scroll"><table class="tenant-table"><thead><tr><th>租户 / 门店</th><th>使用状态</th><th>已授权模块</th><th>业务用量</th><th>最近活跃</th><th>操作</th></tr></thead><tbody id="tenantRows"></tbody></table></div><div class="table-footer"><span id="filterCount">共 0 个租户</span><button class="small" id="exportTenants">导出筛选名单（Excel）</button><div class="pagination"><button id="prevPage" aria-label="上一页">上一页</button><span id="pageIndicator">1 / 1</span><button id="nextPage" aria-label="下一页">下一页</button></div></div></div></section>
   <section id="view-modules" class="hidden"><div class="notice-inline"><svg class="icon"><use href="#i-info"/></svg><div><strong>企业模块授权与员工岗位权限，是两层管理</strong>这里决定客户能用哪些业务模块。老板、生产、仓库、财务等岗位权限将在成员体系中独立配置。</div></div><div class="module-grid" id="moduleCards"></div><div class="panel"><div class="panel-head"><div><h2>按租户配置权限</h2><p>账号状态决定是否可用，模块授权决定可用范围。</p></div><select id="moduleFilter" aria-label="按授权模块筛选" style="width:170px;height:36px;font-size:12px"><option value="all">全部模块</option></select></div><div class="table-scroll"><table class="tenant-table"><thead><tr><th>租户 / 门店</th><th>使用状态</th><th>模块授权</th><th>操作</th></tr></thead><tbody id="moduleRows"></tbody></table></div></div></section>
   <section id="view-settings" class="hidden"><div class="settings-grid"><div class="panel"><div class="panel-head"><div><h2>云环境连接</h2><p>当前控制台使用的真实云端环境</p></div><span class="badge active">已连接</span></div><div class="panel-body"><dl class="info-grid"><div class="info-item wide"><dt>环境 ID</dt><dd id="settingsEnv"></dd></div><div class="info-item"><dt>地域</dt><dd>上海</dd></div><div class="info-item"><dt>身份验证</dt><dd>管理口令</dd></div><div class="info-item wide"><dt>当前入口</dt><dd id="settingsHost"></dd></div><div class="info-item wide"><dt>数据来源</dt><dd>云数据库 · adminStats</dd></div></dl><button id="reconfigureBtn" class="with-icon" style="margin-top:24px"><svg class="icon"><use href="#i-settings"/></svg>重新配置连接</button></div></div><div class="panel"><div class="panel-head"><h2>使用与安全</h2></div><div class="panel-body"><ul class="settings-list"><li><strong>模块权限即时校验</strong>授权以云端为准，小程序回到前台时同步最新权限。</li><li><strong>客户数据按租户隔离</strong>平台操作需要管理口令，企业账号只能访问自己的数据。</li><li><strong>当前浏览器保存连接配置</strong>请在可信设备使用。退出登录后需重新输入管理口令。</li><li><strong>未完成模块不展示业务入口</strong>授权目录展示建设进度，待开发模块不等于已可使用。</li></ul></div></div></div></section>
   </div></main>
@@ -105,7 +105,7 @@ function buildSlipText(name, month, o) {
   return lines.join('\n');
 }
 var app=null,cfg={envId:'',accessKey:'',adminKey:''},currentDetail=null;
-var state={view:'overview',tenants:[],avatars:{},status:'all',tenantModule:'all',activity:'all',query:'',page:1,module:'all',busy:false,detailToken:0};
+var state={view:'overview',tenants:[],avatars:{},status:'all',tenantModule:'all',activity:'all',contactFilter:'all',query:'',page:1,module:'all',busy:false,detailToken:0};
 var previewRoles=[{"key":"sales","name":"销售","modules":["orders"]},{"key":"purchasing","name":"采购","modules":["procurement"]},{"key":"accountant","name":"财务记账","modules":["orders","procurement","shipping","finance","costing","analytics"]},{"key":"cashier","name":"出纳","modules":["procurement","finance"]},{"key":"owner","name":"老板","modules":["orders","procurement","production","piecework","inventory","shipping","finance","costing","analytics"]},{"key":"production","name":"生产","modules":["orders","production"]},{"key":"warehouse","name":"仓库","modules":["orders","procurement","inventory","shipping"]},{"key":"finance","name":"财务","modules":["orders","production","piecework","inventory","shipping","finance","costing","analytics"]},{"key":"viewer","name":"只读","modules":["orders","production","inventory","shipping"]}];
 function renderRolePreview(){
   var selected=document.querySelectorAll('#detailModules input:checked');
@@ -159,8 +159,21 @@ function renderHistory(history){
   }
   $('configHistory').innerHTML=(history||[]).map(entry=>'<div class="history-entry"><strong>'+esc(fmtTime(entry.at))+'</strong>'+entry.changes.map(c=>'<div>'+esc(fields[c.key])+'：'+esc(display(c.key,c.before))+' → '+esc(display(c.key,c.after))+'</div>').join('')+'</div>').join('') || '<p>暂无配置变更记录</p>';
 }
-function filteredTenants(){var q=state.query.toLowerCase();return state.tenants.filter(function(t){return (state.activity==='all'||activeThisWeek(t))&&(state.tenantModule==='all'||modulesOf(t).includes(state.tenantModule))&&(state.status==='all'||(t.status||'trial')===state.status)&&(!q||[tenantName(t),t.companyName,t.phone,t.contact&&t.contact.email,t.contact&&t.contact.phone].join(' ').toLowerCase().includes(q))})}
-function renderTenants(){var data=filteredTenants(),pages=Math.max(1,Math.ceil(data.length/10));state.page=Math.max(1,Math.min(state.page,pages));$('tenantRows').innerHTML=data.slice((state.page-1)*10,state.page*10).map(function(t){return '<tr><td>'+tenantIdentity(t)+'</td><td>'+statusBadge(t.status)+'</td><td>'+moduleChips(t)+'</td><td>'+usages(t)+'</td><td class="muted">'+fmtTime(t.lastActiveAt)+'</td><td>'+detailButton(t)+'</td></tr>'}).join('')||emptyRow(6,'没有符合条件的租户');$('filterCount').textContent='共 '+data.length+' 个租户';$('pageIndicator').textContent=state.page+' / '+pages;$('prevPage').disabled=state.page<=1;$('nextPage').disabled=state.page>=pages}
+function matchesActivity(t){
+  if(state.activity==='all')return true;
+  var timestamp=t.lastActiveAt ? new Date(t.lastActiveAt).getTime() : NaN;
+  if(state.activity==='unknown')return !Number.isFinite(timestamp);
+  if(state.activity==='inactive')return Date.now()-timestamp>=7*86400000;
+  return activeThisWeek(t);
+}
+function matchesContact(t){
+  if(state.contactFilter==='all')return true;
+  var contact=t.contact||{};
+  var present=[t.phone,contact.phone,contact.email,contact.wechat].some(value=>String(value||'').trim());
+  return state.contactFilter==='present'?present:!present;
+}
+function filteredTenants(){var q=state.query.toLowerCase();return state.tenants.filter(function(t){return matchesActivity(t)&&matchesContact(t)&&(state.tenantModule==='all'||modulesOf(t).includes(state.tenantModule))&&(state.status==='all'||(t.status||'trial')===state.status)&&(!q||[tenantName(t),t.companyName,t.phone,t.contact&&t.contact.email,t.contact&&t.contact.phone].join(' ').toLowerCase().includes(q))})}
+function renderTenants(){var data=filteredTenants();$('exportTenants').disabled=!data.length;var pages=Math.max(1,Math.ceil(data.length/10));state.page=Math.max(1,Math.min(state.page,pages));$('tenantRows').innerHTML=data.slice((state.page-1)*10,state.page*10).map(function(t){return '<tr><td>'+tenantIdentity(t)+'</td><td>'+statusBadge(t.status)+'</td><td>'+moduleChips(t)+'</td><td>'+usages(t)+'</td><td class="muted">'+fmtTime(t.lastActiveAt)+'</td><td>'+detailButton(t)+'</td></tr>'}).join('')||emptyRow(6,'没有符合条件的租户');$('filterCount').textContent='共 '+data.length+' 个租户';$('pageIndicator').textContent=state.page+' / '+pages;$('prevPage').disabled=state.page<=1;$('nextPage').disabled=state.page>=pages}
 function renderOverview(){var rows=state.tenants,total=rows.length,active=rows.filter(function(t){return t.status==='active'}).length,trial=rows.filter(function(t){return !t.status||t.status==='trial'}).length,suspended=total-active-trial;var weekly=rows.filter(activeThisWeek).length;var stats=[['租户总数',total,'当前已加载的客户','users'],['已开通',active,'可使用已授权的业务模块','shield'],['试用中',trial,'关注试用体验与开通需求','chart'],['近 7 日活跃',weekly,'按最近活跃时间统计','refresh']];$('overviewStats').innerHTML=stats.map(function(s,i){return '<button type="button" data-drill="'+['all','active','trial','week'][i]+'" class="stat-card '+(!i?'featured':'')+'"><div class="stat-top">'+s[0]+icon(s[3])+'</div><div class="stat-value">'+s[1]+'</div><div class="stat-sub">'+s[2]+'</div></button>'}).join('');var p1=total?active/total*100:0,p2=total?(active+trial)/total*100:0;$('statusChart').innerHTML='<div class="status-overview"><div class="ring" role="img" aria-label="已开通 '+active+'，试用中 '+trial+'，已停用 '+suspended+'" style="--stop1:'+p1+'%;--stop2:'+p2+'%"><div class="ring-center"><strong>'+total+'</strong><span>个租户</span></div></div><div class="legend">'+[['已开通',active,'#435b48'],['试用中',trial,'#bd8e58'],['已停用',suspended,'#d9ddd2']].map(function(s){return '<div class="legend-row"><i class="swatch" style="background:'+s[2]+'"></i>'+s[0]+'<strong>'+s[1]+'</strong></div>'}).join('')+'</div></div>';var usage=[['产量记录',rows.reduce(function(n,t){return n+count(t.recordCount)},0),'#607652'],['员工档案',rows.reduce(function(n,t){return n+count(t.workerCount)},0),'#9cae8b'],['已建款式',rows.reduce(function(n,t){return n+count(t.styleCount)},0),'#ba9a70']];var max=Math.max.apply(null,usage.map(function(x){return x[1]}).concat([1]));$('usageChart').innerHTML=usage.map(function(u){return '<div class="usage-row"><div class="usage-label"><span>'+u[0]+'</span><strong>'+u[1]+'</strong></div><div class="track"><div class="bar" style="width:'+u[1]/max*100+'%;background:'+u[2]+'"></div></div></div>'}).join('')+'<p class="caption">反映已保存的数据规模，不代表销售额或订单量。</p>';$('recentRows').innerHTML=rows.slice().sort(function(a,b){return (new Date(b.lastActiveAt).getTime()||0)-(new Date(a.lastActiveAt).getTime()||0)}).slice(0,5).map(function(t){return '<tr><td>'+tenantIdentity(t)+'</td><td>'+statusBadge(t.status)+'</td><td>'+usages(t)+'</td><td class="muted">'+fmtTime(t.lastActiveAt)+'</td><td>'+detailButton(t)+'</td></tr>'}).join('')||emptyRow(5,'暂时没有租户');$('listScope').textContent=total>=100?'当前接口最多加载最近活跃的 100 个租户；以上统计仅覆盖已加载范围。':'以上统计来自当前云端返回的 '+total+' 个租户，不包含未接入业务模块的数据。'}
 function renderModuleView(){$('moduleCards').innerHTML=MODULES.map(function(m){var n=state.tenants.filter(function(t){return modulesOf(t).includes(m.key)}).length;return '<article class="module-card"><div class="module-card-top"><div class="icon-box">'+icon(m.icon)+'</div><span class="phase-label '+(m.ready?'ready':'')+'">'+(m.ready?'已发布':m.phase)+'</span></div><h3>'+m.name+'</h3><p>'+m.description+'</p><div class="module-card-bottom"><span><strong>'+n+'</strong>个租户已授权</span><button class="text-link" data-filter-module="'+m.key+'">查看租户 →</button></div></article>'}).join('');var rows=state.tenants.filter(function(t){return state.module==='all'||modulesOf(t).includes(state.module)});$('moduleRows').innerHTML=rows.map(function(t){return '<tr><td>'+tenantIdentity(t)+'</td><td>'+statusBadge(t.status)+'</td><td>'+moduleChips(t)+'</td><td>'+detailButton(t,'permissions')+'</td></tr>'}).join('')||emptyRow(4,'没有该模块的授权租户')}
 function renderAll(){renderOverview();renderTenants();renderModuleView()}
@@ -188,12 +201,134 @@ $('loginForm').addEventListener('submit',connect);
 $('togglePassword').addEventListener('click',function(){var hidden=$('adminKey').type==='password';$('adminKey').type=hidden?'text':'password';this.setAttribute('aria-label',hidden?'隐藏管理口令':'显示管理口令')});
 $('refreshBtn').addEventListener('click',async function(){if(this.disabled)return;this.disabled=true;try{await loadTenants();toast('已同步最新云端数据')}catch(e){toast(e.message,true)}finally{this.disabled=false}});
 document.addEventListener('click',function(e){var nav=e.target.closest('[data-view]');if(nav){navigate(nav.dataset.view);return}var status=e.target.closest('[data-status]');if(status){state.status=status.dataset.status;state.page=1;document.querySelectorAll('[data-status]').forEach(function(b){b.classList.toggle('selected',b===status)});renderTenants();return}var detail=e.target.closest('[data-act="detail"]');if(detail){showDetail(detail.dataset.id,detail.dataset.tab);return}var tab=e.target.closest('[data-detail-tab]');if(tab){selectDetailTab(tab.dataset.detailTab);return}var module=e.target.closest('[data-filter-module]');if(module){state.module=module.dataset.filterModule;$('moduleFilter').value=state.module;renderModuleView();return}var action=e.target.closest('[data-status-change]');if(action)changeStatus(action.dataset.statusChange)});
+const tenantWorkbook=(function(){
+  const module={exports:{}};
+  // 生成标准 OOXML 工作簿（.xlsx）；ZIP 使用 STORE，微信端无需压缩库或 Node API。
+// 字符串使用 inlineStr，避免将姓名/备注中以 = 开头的内容当作公式。
+const XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+const NS = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+function escapeXml(value) {
+  return String(value == null ? '' : value).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+}
+function utf8(str) {
+  const bytes = [];
+  for (let i = 0; i < str.length; i++) {
+    let cp = str.charCodeAt(i);
+    if (cp >= 0xd800 && cp <= 0xdbff && i + 1 < str.length && str.charCodeAt(i + 1) >= 0xdc00 && str.charCodeAt(i + 1) <= 0xdfff) {
+      cp = 0x10000 + ((cp - 0xd800) << 10) + str.charCodeAt(++i) - 0xdc00;
+    } else if (cp >= 0xd800 && cp <= 0xdfff) cp = 0xfffd;
+    if (cp < 0x80) bytes.push(cp);
+    else if (cp < 0x800) bytes.push(0xc0 | (cp >> 6), 0x80 | (cp & 63));
+    else if (cp < 0x10000) bytes.push(0xe0 | (cp >> 12), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+    else bytes.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+  }
+  return new Uint8Array(bytes);
+}
+function crc32(bytes) {
+  let crc = 0xffffffff;
+  for (let i = 0; i < bytes.length; i++) {
+    crc ^= bytes[i];
+    for (let bit = 0; bit < 8; bit++) crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0);
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
+function zip(files) {
+  const parts = [], directory = [];
+  let offset = 0, directoryLength = 0;
+  files.forEach(function (file) {
+    const name = utf8(file.name), body = utf8(file.content), crc = crc32(body);
+    const header = new Uint8Array(30 + name.length), h = new DataView(header.buffer);
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x800, true);
+    h.setUint16(12, 0x21, true); // 1980-01-01，合法 ZIP 日期
+    h.setUint32(14, crc, true); h.setUint32(18, body.length, true); h.setUint32(22, body.length, true);
+    h.setUint16(26, name.length, true); header.set(name, 30);
+    parts.push(header, body);
+    const central = new Uint8Array(46 + name.length), c = new DataView(central.buffer);
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x800, true);
+    c.setUint16(14, 0x21, true); c.setUint32(16, crc, true); c.setUint32(20, body.length, true); c.setUint32(24, body.length, true);
+    c.setUint16(28, name.length, true); c.setUint32(42, offset, true); central.set(name, 46);
+    directory.push(central); directoryLength += central.length; offset += header.length + body.length;
+  });
+  const end = new Uint8Array(22), e = new DataView(end.buffer);
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true);
+  e.setUint32(12, directoryLength, true); e.setUint32(16, offset, true);
+  const result = new Uint8Array(offset + directoryLength + 22);
+  let pos = 0;
+  parts.concat(directory, [end]).forEach(function (part) { result.set(part, pos); pos += part.length; });
+  return result.buffer;
+}
+function columnName(n) {
+  let name = '';
+  do { name = String.fromCharCode(65 + (n % 26)) + name; n = Math.floor(n / 26) - 1; } while (n >= 0);
+  return name;
+}
+function sheetXml(sheet) {
+  const rows = [sheet.headers].concat(sheet.rows);
+  const last = columnName(sheet.headers.length - 1) + rows.length;
+  const columns = sheet.widths.map(function (width, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + width + '" customWidth="1"/>'; }).join('');
+  const cells = rows.map(function (row, r) {
+    return '<row r="' + (r + 1) + '"' + (r === 0 ? ' ht="28" customHeight="1"' : '') + '>' + row.map(function (v, c) {
+      const ref = columnName(c) + (r + 1);
+      const style = r === 0 ? 1 : (sheet.moneyColumns.indexOf(c) >= 0 ? 2 : 0);
+      const attrs = ' r="' + ref + '" s="' + style + '"';
+      if (typeof v === 'number' && isFinite(v)) return '<c' + attrs + ' t="n"><v>' + v + '</v></c>';
+      return '<c' + attrs + ' t="inlineStr"><is><t xml:space="preserve">' + escapeXml(v) + '</t></is></c>';
+    }).join('') + '</row>';
+  }).join('');
+  return XML + '<worksheet xmlns="' + NS + '"><dimension ref="A1:' + last + '"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="24"/><cols>' + columns + '</cols><sheetData>' + cells + '</sheetData><autoFilter ref="A1:' + last + '"/></worksheet>';
+}
+function buildWorkbook(sheets) {
+  const files = [];
+  files.push({ name: '[Content_Types].xml', content: XML + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' + sheets.map(function (_, i) { return '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; }).join('') + '</Types>' });
+  files.push({ name: '_rels/.rels', content: XML + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>' });
+  files.push({ name: 'xl/workbook.xml', content: XML + '<workbook xmlns="' + NS + '" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' + sheets.map(function (sheet, i) { return '<sheet name="' + escapeXml(sheet.name) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>'; }).join('') + '</sheets></workbook>' });
+  files.push({ name: 'xl/_rels/workbook.xml.rels', content: XML + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + sheets.map(function (_, i) { return '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>'; }).join('') + '<Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>' });
+  files.push({ name: 'xl/styles.xml', content: XML + '<styleSheet xmlns="' + NS + '"><fonts count="2"><font><sz val="11"/><name val="Microsoft YaHei"/></font><font><b/><sz val="11"/><name val="Microsoft YaHei"/><color rgb="FFFFFFFF"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFA16832"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf><xf numFmtId="4" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment vertical="center"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>' });
+  sheets.forEach(function (sheet, i) { files.push({ name: 'xl/worksheets/sheet' + (i + 1) + '.xml', content: sheetXml(sheet) }); });
+  return zip(files);
+}
+function amount(n) { return Math.round(Number(n || 0) * 100) / 100; }
+function buildWageWorkbook(data) {
+  const summary = data.summary || [];
+  const wageRows = summary.map(function (r) { return [r.name, r.done, r.ok, r.bad, amount(r.piece), amount(r.base), amount(r.total)]; });
+  if (wageRows.length) wageRows.push(['合计'].concat([1, 2, 3, 4, 5, 6].map(function (i) { return amount(wageRows.reduce(function (sum, row) { return sum + Number(row[i] || 0); }, 0)); })));
+  return buildWorkbook([
+    { name: '月工资-' + data.month, headers: ['姓名', '完成（副）', '合格（副）', '不合格（副）', '计件工资（元）', '底薪（元）', '应发合计（元）'], widths: [20, 16, 16, 18, 20, 18, 22], moneyColumns: [4, 5, 6], rows: wageRows },
+    { name: '产量明细', headers: ['日期', '工人', '款式', '完成（副）', '合格（副）', '单价（元/副）', '计件工资（元）', '备注'], widths: [16, 20, 24, 16, 16, 20, 22, 48], moneyColumns: [5, 6], rows: (data.records || []).map(function (r) { return [r.date, r.worker, r.style, Number(r.done), Number(r.ok), amount(r.rate), amount(r.ok * r.rate), r.note || '']; }) },
+    { name: '工人信息', headers: ['姓名', '底薪（元/月）'], widths: [24, 24], moneyColumns: [1], rows: (data.workers || []).map(function (r) { return [r.name, amount(r.base)]; }) },
+    { name: '款式单价', headers: ['款式', '单价（元/副）'], widths: [30, 24], moneyColumns: [1], rows: (data.styles || []).map(function (r) { return [r.name, amount(r.price)]; }) }
+  ]);
+}
+module.exports = { buildWageWorkbook, buildWorkbook };
+
+  return module.exports.buildWorkbook;
+})();
+$('exportTenants').addEventListener('click',function(){
+  const tenants=filteredTenants();
+  if(!app || !tenants.length)return;
+  const rows=tenants.map(t=>{
+    const contact=t.contact||{};
+    return [t.companyName||'',tenantName(t),contact.phone||t.phone||'',contact.email||'',contact.wechat||'',
+      {trial:'试用中',active:'已开通',suspended:'已停用'}[t.status||'trial'],moduleNames(modulesOf(t)),fmtTime(t.lastActiveAt)];
+  });
+  const bytes=tenantWorkbook([{name:'租户名单',headers:['门店或公司','账号名称','联系电话','邮箱','微信','使用状态','授权模块','最近活跃'],
+    widths:[28,20,22,32,22,14,52,24],moneyColumns:[],rows}]);
+  const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+  const link=document.createElement('a');
+  link.href=url;
+  link.download='租户名单-'+tenants.length+'家.xlsx';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+$('tenantContact').addEventListener('change',function(){state.contactFilter=this.value;state.page=1;renderTenants()});
 $('tenantModule').addEventListener('change',function(){state.tenantModule=this.value;state.page=1;renderTenants()});
 $('tenantActivity').addEventListener('change',function(){state.activity=this.value;state.page=1;renderTenants()});
 $('overviewStats').addEventListener('click',function(event){
   var card=event.target.closest('[data-drill]');
   if(!card)return;
   var filter=card.dataset.drill;
+  state.contactFilter=$('tenantContact').value='all';
   state.activity=$('tenantActivity').value=filter==='week'?'week':'all';
   state.status=filter==='week'?'all':filter;
   state.tenantModule=$('tenantModule').value='all';
