@@ -26,6 +26,24 @@ button.stat-card{text-align:left;cursor:pointer;font:inherit}.history-entry{padd
 #authorizationPanel .panel-head{gap:12px}.permission-nav button{min-height:40px}.module-summary summary{width:fit-content}
 
 .owner-code{display:block;font-variant-numeric:tabular-nums;color:var(--ink)}
+:root{--bg:#f2f2f7;--surface:white;--ink:#1d1d1f;--muted:#60616b;--green:#0064d9;--accent:#005cce;--line:#e1e1e7;--soft:#eaf2ff;--radius:10px}
+.sidebar{background:#f8f8fb}.nav-button.active{background:#e1ecff;color:#0056ba}.nav-button.active:before{display:none}
+.service-entry{display:flex;align-items:center;gap:10px;margin-bottom:20px;color:#0056ba;font-weight:600}
+.service-tabs{margin:0 20px 16px;display:flex;width:fit-content}
+.service-split{display:grid;grid-template-columns:minmax(280px,40%) minmax(0,1fr);border-top:1px solid var(--line);min-height:390px}
+.service-list{padding:16px;background:#f7f7fa;border-right:1px solid var(--line);min-width:0}
+#serviceRows{max-height:56vh;overflow:auto;margin-top:12px}
+#serviceRows button{width:100%;border:0;border-radius:8px;background:transparent;text-align:left;display:grid;gap:5px;overflow-wrap:anywhere;margin-bottom:4px;padding:14px}
+#serviceRows button:hover{background:#e7ecf4}
+#serviceRows button[aria-pressed=true]{background:#0064d9;color:white}
+#serviceRows span{font-size:13px}
+#moduleApplications{padding:24px;overflow-wrap:anywhere;min-width:0}
+#moduleApplications h2{margin:6px 0;font-size:21px}#moduleApplications h3{margin:22px 0 12px}
+#moduleApplications p{margin:10px 0;color:#535460;white-space:pre-wrap}
+#moduleApplications button{margin-top:16px;background:#0064d9;color:#fff}
+#moduleApplications textarea{display:block;width:100%;min-height:92px;resize:vertical;font:inherit;border:1px solid #bfc4cf;border-radius:8px;padding:12px;margin-top:8px}
+#moduleApplications .receipt{color:#126342}
+@media(max-width:940px){.service-split{display:block}.service-list{border:0}#serviceRows{max-height:235px}.service-tabs{margin:0 8px 12px}.service-tabs button{padding:8px}#moduleApplications{padding:16px}}
 </style>
 </head>
 <body>
@@ -55,9 +73,10 @@ button.stat-card{text-align:left;cursor:pointer;font:inherit}.history-entry{padd
 <div id="appShell" class="app-shell hidden">
   <aside class="sidebar" id="sidebar"><div class="brand"><span class="logo-mark">甲</span><div><div class="brand-name">甲账通</div><small>运营管理中心</small></div></div><div class="nav-label">工作空间</div><nav aria-label="主菜单"><button class="nav-button active" data-view="overview"><svg class="icon"><use href="#i-grid"/></svg>运营总览</button><button class="nav-button" data-view="tenants"><svg class="icon"><use href="#i-users"/></svg>租户管理</button><button class="nav-button" data-view="modules"><svg class="icon"><use href="#i-shield"/></svg>功能权限</button><button class="nav-button" data-view="settings"><svg class="icon"><use href="#i-settings"/></svg>连接设置</button></nav><div class="nav-spacer"></div><div class="sidebar-note"><strong>穿戴甲行业移动 ERP</strong>按需组合模块，让不同业务<br>拥有自己的工作空间。</div><div class="sidebar-footer"><span class="admin-avatar">管</span><div><strong style="font-size:12px;font-weight:500">平台管理员</strong><div class="muted" style="font-size:11px">管理口令验证</div></div><button class="ghost" id="logoutBtn" aria-label="退出登录" title="退出登录"><svg class="icon"><use href="#i-out"/></svg></button></div></aside>
   <main class="main"><header class="topbar"><div class="breadcrumb"><button id="menuBtn" aria-controls="sidebar" aria-expanded="false" class="mobile-menu" aria-label="打开菜单"><svg class="icon"><use href="#i-menu"/></svg></button><span>管理控制台 /</span><strong id="breadcrumbTitle">运营总览</strong></div><div class="topbar-right"><time id="todayLabel"></time><span class="connection-pill"><i class="status-dot"></i><span id="connectionLabel">云端已连接</span></span></div></header><div class="page-area"><div class="page-heading"><div><h1 id="pageTitle">运营总览</h1><p id="pageCaption">了解客户的使用情况，安排下一步运营工作。</p></div><div class="heading-actions"><span class="sync-label" id="syncLabel">尚未同步</span><button id="refreshBtn" class="with-icon" disabled><svg class="icon"><use href="#i-refresh"/></svg>刷新数据</button></div></div>
-  <section id="view-overview"><div class="stats-grid" id="overviewStats"></div><div class="overview-grid"><div class="panel"><div class="panel-head"><div><h2>租户使用状态</h2><p>当前已加载租户的开通情况</p></div><svg class="icon" style="color:#7d8b70"><use href="#i-chart"/></svg></div><div class="panel-body" id="statusChart"></div></div><div class="panel"><div class="panel-head"><div><h2>计件工资用量</h2><p>工人、款式和产量记录</p></div></div><div class="panel-body" id="usageChart"></div></div></div><div class="panel"><div class="panel-head"><div><h2>最近活跃租户</h2><p>优先查看正在使用系统的客户</p></div><button class="text-link with-icon" data-view="tenants">查看全部<svg class="icon"><use href="#i-arrow"/></svg></button></div><div class="table-scroll"><table class="tenant-table"><thead><tr><th>租户</th><th>状态</th><th>计件工资用量</th><th>最近活跃</th><th>操作</th></tr></thead><tbody id="recentRows"></tbody></table></div></div><p class="caption" id="listScope"></p></section>
+  <section id="view-overview"><button class="service-entry" id="goApplications"><svg class="icon"><use href="#i-shield"/></svg>处理企业开通申请与回访</button><div class="stats-grid" id="overviewStats"></div><div class="overview-grid"><div class="panel"><div class="panel-head"><div><h2>租户使用状态</h2><p>当前已加载租户的开通情况</p></div><svg class="icon" style="color:#7d8b70"><use href="#i-chart"/></svg></div><div class="panel-body" id="statusChart"></div></div><div class="panel"><div class="panel-head"><div><h2>计件工资用量</h2><p>工人、款式和产量记录</p></div></div><div class="panel-body" id="usageChart"></div></div></div><div class="panel"><div class="panel-head"><div><h2>最近活跃租户</h2><p>优先查看正在使用系统的客户</p></div><button class="text-link with-icon" data-view="tenants">查看全部<svg class="icon"><use href="#i-arrow"/></svg></button></div><div class="table-scroll"><table class="tenant-table"><thead><tr><th>租户</th><th>状态</th><th>计件工资用量</th><th>最近活跃</th><th>操作</th></tr></thead><tbody id="recentRows"></tbody></table></div></div><p class="caption" id="listScope"></p></section>
   <section id="view-tenants" class="hidden"><div class="panel" id="listCard"><div class="filters directory-filters"><div class="search-field"><svg class="icon"><use href="#i-search"/></svg><input id="tenantSearch" aria-label="搜索租户" placeholder="搜索企业、老板账号、手机号或邮箱"></div><div class="segments" role="group" aria-label="按租户状态筛选"><button class="selected" data-status="all">全部 <span id="totalCount">0</span></button><button data-status="active">已开通</button><button data-status="trial">试用中</button><button data-status="suspended">已停用</button></div><details class="filter-options"><summary id="filterSummary">筛选条件</summary><div class="filter-fields"><select id="tenantModule" aria-label="租户业务模块"></select><select id="tenantActivity" aria-label="租户活跃时间"><option value="all">全部活跃时间</option><option value="week">近 7 日活跃</option><option value="inactive">7 天以上未活跃</option><option value="unknown">无活跃时间记录</option></select><select id="tenantContact" aria-label="联系方式筛选"><option value="all">全部联系方式</option><option value="missing">缺少联系方式</option><option value="present">已有联系方式</option></select></div></details></div><div class="table-scroll"><table class="tenant-table"><thead><tr><th>企业 / 老板账号</th><th>使用状态</th><th>已授权模块</th><th>计件工资用量</th><th>最近活跃</th><th>操作</th></tr></thead><tbody id="tenantRows"></tbody></table></div><div class="table-footer"><span id="filterCount">共 0 个租户</span><button class="small" id="exportTenants">导出筛选名单（Excel）</button><div class="pagination"><button id="prevPage" aria-label="上一页">上一页</button><span id="pageIndicator">1 / 1</span><button id="nextPage" aria-label="下一页">下一页</button></div></div></div></section>
-  <section id="view-modules" class="hidden"><div class="segments permission-nav" aria-label="权限管理"><button id="showApplications" aria-pressed="true" class="selected">待审批申请</button><button id="showAuthorization" aria-pressed="false">企业授权</button></div><section class="panel permission-panel" id="applicationPanel"><div class="panel-head"><h2>待审批的模块开通申请</h2><button id="refreshApplications">刷新申请</button></div><div id="moduleApplications" aria-live="polite"></div></section><div class="panel hidden" id="authorizationPanel"><div class="panel-head"><div><h2>企业授权</h2><p>账号状态决定是否可用，模块授权决定可用范围。</p></div><input type="search" id="authorizationSearch" aria-label="搜索企业或老板" placeholder="搜索企业或老板"><select id="moduleFilter" aria-label="按授权模块筛选" style="width:170px;height:36px;font-size:12px"><option value="all">全部模块</option></select></div><div class="table-scroll"><table class="tenant-table"><thead><tr><th>企业 / 老板账号</th><th>使用状态</th><th>模块授权</th><th>操作</th></tr></thead><tbody id="moduleRows"></tbody></table></div></div><details class="module-guide"><summary>模块说明</summary><div class="module-grid" id="moduleCards"></div></details></section>
+  <section id="view-modules" class="hidden"><div class="segments permission-nav" aria-label="权限管理"><button id="showApplications" aria-pressed="true" class="selected">开通与回访</button><button id="showAuthorization" aria-pressed="false">企业授权</button></div><section class="panel permission-panel" id="applicationPanel"><div class="panel-head"><h2>企业服务</h2><button id="refreshApplications">刷新申请</button></div><div class="service-tabs segments"><button data-queue="0" class="selected">待审批</button><button data-queue="1">待回访</button><button data-queue="2">已完成</button></div>
+<div class="service-split"><div class="service-list"><input id="serviceSearch" type="search" placeholder="搜索企业、申请人或模块" aria-label="搜索开通申请"><div id="serviceRows"></div></div><div id="moduleApplications" aria-live="polite"></div></div></section><div class="panel hidden" id="authorizationPanel"><div class="panel-head"><div><h2>企业授权</h2><p>账号状态决定是否可用，模块授权决定可用范围。</p></div><input type="search" id="authorizationSearch" aria-label="搜索企业或老板" placeholder="搜索企业或老板"><select id="moduleFilter" aria-label="按授权模块筛选" style="width:170px;height:36px;font-size:12px"><option value="all">全部模块</option></select></div><div class="table-scroll"><table class="tenant-table"><thead><tr><th>企业 / 老板账号</th><th>使用状态</th><th>模块授权</th><th>操作</th></tr></thead><tbody id="moduleRows"></tbody></table></div></div><details class="module-guide"><summary>模块说明</summary><div class="module-grid" id="moduleCards"></div></details></section>
   <section id="view-settings" class="hidden"><div class="settings-grid"><div class="panel"><div class="panel-head"><div><h2>云环境连接</h2><p>当前控制台使用的真实云端环境</p></div><span class="badge active">已连接</span></div><div class="panel-body"><dl class="info-grid"><div class="info-item wide"><dt>环境 ID</dt><dd id="settingsEnv"></dd></div><div class="info-item"><dt>地域</dt><dd>上海</dd></div><div class="info-item"><dt>身份验证</dt><dd>管理口令</dd></div><div class="info-item wide"><dt>当前入口</dt><dd id="settingsHost"></dd></div><div class="info-item wide"><dt>数据来源</dt><dd>云数据库 · adminStats</dd></div></dl><button id="reconfigureBtn" class="with-icon" style="margin-top:24px"><svg class="icon"><use href="#i-settings"/></svg>重新配置连接</button></div></div><div class="panel"><div class="panel-head"><h2>使用与安全</h2></div><div class="panel-body"><ul class="settings-list"><li><strong>模块权限即时校验</strong>授权以云端为准，小程序回到前台时同步最新权限。</li><li><strong>客户数据按租户隔离</strong>平台操作需要管理口令，企业账号只能访问自己的数据。</li><li><strong>当前浏览器保存连接配置</strong>请在可信设备使用。退出登录后需重新输入管理口令。</li><li><strong>未完成模块不展示业务入口</strong>授权目录展示建设进度，待开发模块不等于已可使用。</li></ul></div></div></div></section>
   </div></main>
 </div>
@@ -175,21 +194,101 @@ async function loadTenants(){
   } while(cursor);
   state.tenants=rows.sort((a,b)=>(Date.parse(b.lastActiveAt)||0)-(Date.parse(a.lastActiveAt)||0));
 state.avatars={};var fileIDs=state.tenants.map(function(t){return t.profile&&t.profile.avatarFileID}).filter(Boolean);if(fileIDs.length){try{var files=await app.getTempFileURL({fileList:fileIDs});(files.fileList||[]).forEach(function(f){if(/^https?:\/\//.test(f.tempFileURL||''))state.avatars[f.fileID]=f.tempFileURL})}catch(e){/* 缺头像不影响租户列表 */}}$('totalCount').textContent=state.tenants.length;$('refreshBtn').disabled=false;$('syncLabel').textContent='更新于 '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});renderAll();return true}
-async function loadApplications(){
-  var list=$('moduleApplications');
-  try {
-    var result=await callAdmin({action:'moduleApplications'});checkResult(result);
-    list.innerHTML=result.rows.map(function(row){
-      return '<div class="module-card"><strong>'+esc(row.companyName)+'</strong> · '+esc(moduleNames([row.module]))+' · '+esc(row.applicant)+' <button data-approve="'+esc(row._id)+'">通过申请</button></div>';
-    }).join('')||'暂无待审批申请';
-  } catch(error){list.textContent=connectionError(error)}
+let applications=[],serviceTab=0,selectedRequest='',serviceToken=0;
+const followupDrafts=new Map();
+function renderApplications(){
+  const term=$('serviceSearch').value.trim().toLowerCase();
+  const rows=applications.filter(r=>(serviceTab===0?r.status==='pending':r.status==='approved'&&!!r.followup===(serviceTab===2))
+    && [r.companyName,r.applicant,moduleNames([r.module]),r._id].join(' ').toLowerCase().includes(term));
+  const selected=rows.find(r=>r._id===selectedRequest)||rows[0];
+  selectedRequest=selected?selected._id:'';
+  $('serviceRows').innerHTML=rows.map(r=>'<button data-request="'+esc(r._id)+'" aria-pressed="'+(selected===r)+'"><strong>'+
+    esc(r.companyName||'未命名企业')+'</strong><span>'+esc(moduleNames([r.module]))+' · '+fmtTime(r.createdAt)+'</span></button>').join('')||
+    '<p class="muted">'+(term?'无匹配记录':'暂无记录')+'</p>';
+  const panel=$('moduleApplications');
+  if(!selected){panel.textContent=term?'请调整搜索条件':'当前分类没有申请';return}
+  const r=selected,tenant=state.tenants.find(t=>t.tenantId===r.tenantId);
+  const name=moduleNames([r.module]);
+  let html='<small>申请单 · '+esc(r._id.slice(-10))+'</small><h2>'+esc(r.companyName||'未命名企业')+'</h2><p>'+
+    esc(r.applicant)+' · '+fmtTime(r.createdAt)+'</p><h3>申请开通　'+esc(name)+'</h3>';
+  if(tenant)html+='<p>当前企业　'+esc(tenantName(tenant))+' · '+esc(tenant.ownerCode||'')+'</p><p>现有授权　'+esc(moduleNames(modulesOf(tenant)))+'</p>';
+  if(serviceTab===0){
+    html+=tenant&&tenant.status!=='suspended'?'<p>仅开通该模块，保留数据及岗位权限。</p><button class="primary" data-approve="'+esc(r._id)+'">核对并开通</button>':'<p>企业已停用或资料未同步，无法审批。</p>';
+  }else{
+    html+='<p class="receipt">开通回执　'+fmtTime(r.approvedAt)+'</p>';
+    if(r.followup)html+='<h3>回访记录</h3><p>'+fmtTime(r.followup.at)+'</p><p>'+esc(r.followup.note)+'</p>';
+    else html+='<label>回访记录<textarea maxlength="200" id="serviceNote" placeholder="记录企业使用情况">'+esc(followupDrafts.get(r._id)||'')+'</textarea></label><button class="primary" data-follow="'+esc(r._id)+'">完成回访</button>';
+  }
+  panel.innerHTML=html;
 }
-$('refreshApplications').onclick=loadApplications;
-$('moduleApplications').onclick=async function(e){
-  var button=e.target.closest('[data-approve]');if(!button||button.disabled)return;
+async function loadApplications(){
+  const token=++serviceToken,session=app,rows=[];
+  applications=[];$('serviceRows').textContent='';$('moduleApplications').textContent='正在读取申请…';
+  try{
+    const status=serviceTab?'approved':'pending';
+    let offset=0;
+    do{
+      const result=await callAdmin({action:'moduleApplications',status,offset});
+      if(token!==serviceToken||session!==app)return;
+      checkResult(result);
+      rows.push(...result.rows);
+      offset=result.nextOffset;
+    }while(offset);
+    applications=rows.sort((a,b)=>new Date(a.createdAt)-new Date(b.createdAt));
+    renderApplications();
+  }catch(error){if(token===serviceToken)$('moduleApplications').textContent=connectionError(error)}
+}
+function serviceView(index){
+  serviceTab=index;$('serviceSearch').value='';
+  document.querySelectorAll('[data-queue]').forEach(b=>b.classList.toggle('selected',Number(b.dataset.queue)===index));
+  return loadApplications();
+}
+$('goApplications').onclick=()=>{showPermissionPanel(false);navigate('modules')};
+document.querySelectorAll('[data-queue]').forEach(b=>b.onclick=()=>serviceView(Number(b.dataset.queue)));
+$('serviceSearch').oninput=renderApplications;
+$('serviceRows').onclick=e=>{
+  const button=e.target.closest('[data-request]');
+  if(!button)return;
+  selectedRequest=button.dataset.request;renderApplications();
+  if(narrowMenu.matches)$('moduleApplications').scrollIntoView({block:'nearest'});
+};
+$('refreshApplications').onclick=async()=>{
+  try{await loadTenants();await loadApplications()}catch(e){toast(connectionError(e),true)}
+};
+$('moduleApplications').oninput=e=>{
+  if(e.target.id==='serviceNote')followupDrafts.set(selectedRequest,e.target.value);
+};
+$('moduleApplications').onclick=async e=>{
+  const button=e.target.closest('[data-approve],[data-follow]');
+  if(!button||button.disabled)return;
+  const id=button.dataset.approve||button.dataset.follow;
+  const row=applications.find(r=>r._id===id),session=app,token=serviceToken;
+  if(!row||id!==selectedRequest||!session)return;
+  const tenant=state.tenants.find(t=>t.tenantId===row.tenantId);
+  const approval=!!button.dataset.approve;
+  let payload;
+  if(approval){
+    if(!tenant||!await askConfirm('确认开通'+moduleNames([row.module])+'？',tenantName(tenant)+' · 申请单 '+id.slice(-10)+'。其他模块和岗位权限不变。'))return;
+    payload={action:'approveModule',id,module:row.module,tenantId:row.tenantId,expectedVersion:tenant.permissionVersion||0,createdAt:new Date(row.createdAt).getTime()};
+  }else{
+    const note=$('serviceNote').value.trim();
+    if(!note){toast('请填写回访记录',true);return}
+    payload={action:'followupModule',id,tenantId:row.tenantId,approvedAt:new Date(row.approvedAt).getTime(),note};
+  }
+  if(session!==app||token!==serviceToken||id!==selectedRequest)return;
   button.disabled=true;
-  try{checkResult(await callAdmin({action:'approveModule',id:button.dataset.approve}));await loadApplications();await loadTenants()}
-  catch(error){button.disabled=false;alert(connectionError(error))}
+  try{
+    checkResult(await callAdmin(payload));
+    if(session!==app)return;
+    followupDrafts.delete(id);
+    toast(approval?'已开通，等待回访':'回访已保存');
+    if(token!==serviceToken||id!==selectedRequest)return;
+    await serviceView(approval?1:2);
+    if(approval&&session===app){
+      try{await loadTenants();if(app===session)renderApplications()}catch(_){toast('已开通，企业资料待刷新',true)}
+    }
+  }catch(error){if(session===app)toast(error.message,true)}
+  finally{button.disabled=false}
 };
 const narrowMenu=window.matchMedia('(max-width:760px)');
 function setMenu(open){
@@ -273,7 +372,7 @@ function calcDetailMonth(){if(!currentDetail)return;var month=$('detailMonth').v
 function exportDetail(){if(!currentDetail)return;var snapshot={scope:'当前详情快照，最多20条记录，不是完整备份',exportedAt:new Date().toISOString(),tenantId:currentDetail.tenant.tenantId,styles:currentDetail.styles,workers:currentDetail.workers,records:currentDetail.records};var url=URL.createObjectURL(new Blob([JSON.stringify(snapshot,null,2)],{type:'application/json'}));var a=document.createElement('a');a.href=url;a.download='甲账通-详情快照.json';a.click();URL.revokeObjectURL(url)}
 var toastTimer;
 function toast(text,error){$('toast').textContent=text;$('toast').className='toast'+(error?' error':'');clearTimeout(toastTimer);toastTimer=setTimeout(function(){$('toast').classList.add('hidden')},4000)}
-function logout(configure){closeDetail();app=null;cfg.adminKey='';state.tenants=[];state.avatars={};$('adminKey').value='';localStorage.removeItem('jjg_admin_key');$('appShell').classList.add('hidden');$('loginScreen').classList.remove('hidden');$('connMsg').textContent='';$('refreshBtn').disabled=true;$('connectionConfig').open=!!configure;$('adminKey').focus()}
+function logout(configure){serviceToken++;applications=[];followupDrafts.clear();selectedRequest="";$("serviceRows").textContent="";$("moduleApplications").textContent="";closeDetail();app=null;cfg.adminKey='';state.tenants=[];state.avatars={};$('adminKey').value='';localStorage.removeItem('jjg_admin_key');$('appShell').classList.add('hidden');$('loginScreen').classList.remove('hidden');$('connMsg').textContent='';$('refreshBtn').disabled=true;$('connectionConfig').open=!!configure;$('adminKey').focus()}
 $('loginForm').addEventListener('submit',connect);
 $('togglePassword').addEventListener('click',function(){var hidden=$('adminKey').type==='password';$('adminKey').type=hidden?'text':'password';this.setAttribute('aria-label',hidden?'隐藏管理口令':'显示管理口令')});
 $('refreshBtn').addEventListener('click',async function(){if(this.disabled)return;this.disabled=true;try{await loadTenants();toast('已同步最新云端数据')}catch(e){toast(e.message,true)}finally{this.disabled=false}});
